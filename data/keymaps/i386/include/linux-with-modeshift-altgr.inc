@@ -99,3 +99,5 @@ altgr control alt keycode 111 = Boot
 # an exception - altgr changes the function
 #
 altgr   keycode  70 = Show_Registers
+
+include-if feature (KT_CSI) "linux-keys-csi-altgr"
