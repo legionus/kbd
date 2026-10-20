@@ -280,6 +280,27 @@ tries
 and then
 .BR C .
 .TP
+.BI \-\-feature= feature
+Enable keymap feature
+.I feature
+(for example,
+.BR KT_CSI )
+when evaluating conditional
+.B include-if feature
+directives, or
+.B auto
+to probe kernel capabilities on the target console. Specifying an explicit
+feature overrides automatic kernel probing.
+.TP
+.BI \-\-no\-feature= feature
+Disable keymap feature
+.I feature
+(or
+.B auto
+to disable kernel probing) when evaluating conditional
+.B include-if feature
+directives. This overrides automatic kernel feature probing.
+.TP
 .B \-q \-\-quiet
 .B loadkeys
 suppresses all normal output.
@@ -287,6 +308,80 @@ suppresses all normal output.
 .B \-V \-\-version
 .B loadkeys
 prints version number and exits.
+.SH FEATURES
+Keymap features are disabled by default and no kernel probing is performed
+unless
+.B auto
+is requested. The following features are supported:
+.TP
+.B KT_CSI
+Support for the modifier-aware CSI keysym type introduced in Linux kernel 7.1.
+When enabled, function keys
+.BR Csi_F1
+through
+.BR Csi_F12
+and editing/navigation keys
+.RB ( Csi_Home ,
+.BR Csi_Insert ,
+.BR Csi_Delete ,
+.BR Csi_End ,
+.BR Csi_PgUp ,
+.BR Csi_PgDn )
+produce standard CSI escape sequences with canonical modifier parameters
+instead of consuming slots in the kernel's limited function string table.
+Because
+.BR Csi_F1 \[en] Csi_F12
+emit
+.BR \e[11~ \[en] \e[24~
+(with modifier parameters), enabling this feature requires matching
+.BR terminfo (5)
+definitions (such as
+.B TERM=linux-csi
+from ncurses 6.6-20261128 or newer, or
+.BR contrib/kbd-terminfo-fixup ).
+.TP
+.B auto
+Reset previously configured features to unchecked and enable automatic kernel
+console probing for any feature whose status is not subsequently overridden.
+In offline or parse-only modes (such as
+.BR \-\-tkeymap ,
+.BR \-\-bkeymap ,
+.BR \-\-mktable ,
+and
+.BR \-\-parse ),
+no console probe is performed and unconfigured features remain disabled.
+Passing
+.BR \-\-no\-feature=auto
+(or
+.B \-auto
+in
+.BR LOADKEYS_FEATURES )
+disables probing.
+.SH ENVIRONMENT
+.TP
+.B LOADKEYS_FEATURES
+A comma-separated list of keymap features to enable or disable, processed from
+left to right. A feature name prefixed with a minus sign
+.RB ( \- )
+is disabled (for example,
+.BR \-KT_CSI
+or
+.BR \-auto ),
+otherwise the feature is enabled (for example,
+.BR KT_CSI
+or
+.BR auto ).
+Options
+.B \-\-feature
+and
+.B \-\-no\-feature
+take precedence over this variable.
+.TP
+.B LOADKEYS_KEYMAP_PATH
+A list of directories to search for keymaps.
+.TP
+.B LOADKEYS_INCLUDE_PATH
+A list of directories to search for include files.
 .SH WARNING
 Note that anyone having read access to
 .B /dev/console

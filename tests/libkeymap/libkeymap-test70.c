@@ -9,10 +9,10 @@
 #include "contextP.h"
 #include "libcommon.h"
 
-#define TEST_CONSOLE_FD  131
+#define TEST_CONSOLE_FD 131
 #define TEST_PROBE_TABLE 0
-#define TEST_ORIG_ENTRY  K_HOLE
-#define KT_CSI_TYPE      15
+#define TEST_ORIG_ENTRY K_HOLE
+#define KT_CSI_TYPE 15
 
 enum probe_result {
 	PROBE_SUPPORTED,
@@ -90,20 +90,22 @@ fake_ioctl(int fd, unsigned long req, uintptr_t arg)
 static void
 reset(enum probe_result new_result)
 {
-	result             = new_result;
-	kbd_mode           = K_UNICODE;
-	calls_get_orig     = 0;
-	calls_probe        = 0;
+	result = new_result;
+	kbd_mode = K_UNICODE;
+	calls_get_orig = 0;
+	calls_probe = 0;
 	calls_restore_orig = 0;
-	calls_set_xlate    = 0;
+	calls_set_xlate = 0;
 	calls_restore_mode = 0;
 }
 
 static void
 check_result(struct lk_ctx *ctx, enum probe_result new_result,
-             enum lk_feature_status expected, int expected_rc)
+	     enum lk_feature_status expected, int expected_rc)
 {
 	reset(new_result);
+	if (lk_set_feature_status(ctx, LK_FEATURE_KT_CSI, LK_FEATURE_UNCHECKED) != 0)
+		kbd_error(EXIT_FAILURE, 0, "unable to reset KT_CSI feature status");
 	if (lk_check_features(ctx, TEST_CONSOLE_FD) != expected_rc)
 		kbd_error(EXIT_FAILURE, 0, "unexpected feature probe result");
 	if (lk_get_feature_status(ctx, LK_FEATURE_KT_CSI) != expected)
@@ -125,7 +127,7 @@ int main(int argc KBD_ATTR_UNUSED, char **argv KBD_ATTR_UNUSED)
 		kbd_error(EXIT_FAILURE, 0, "Unable to initialize structure");
 
 	lk_set_log_fn(ctx, NULL, NULL);
-	ops          = ctx->ops;
+	ops = ctx->ops;
 	ops.ioctl_fn = fake_ioctl;
 	lk_set_ops(ctx, &ops);
 
@@ -135,6 +137,34 @@ int main(int argc KBD_ATTR_UNUSED, char **argv KBD_ATTR_UNUSED)
 	    lk_feature_from_name("unknown") != LK_FEATURE_COUNT ||
 	    !lk_feature_name(LK_FEATURE_KT_CSI))
 		kbd_error(EXIT_FAILURE, 0, "feature registry lookup failed");
+
+	/* Test argument validation of lk_set_feature_status */
+	errno = 0;
+	if (lk_set_feature_status(ctx, -1, LK_FEATURE_SUPPORTED) != -1 || errno != EINVAL)
+		kbd_error(EXIT_FAILURE, 0, "lk_set_feature_status accepted negative feature");
+	errno = 0;
+	if (lk_set_feature_status(ctx, LK_FEATURE_COUNT, LK_FEATURE_SUPPORTED) != -1 || errno != EINVAL)
+		kbd_error(EXIT_FAILURE, 0, "lk_set_feature_status accepted LK_FEATURE_COUNT");
+	errno = 0;
+	if (lk_set_feature_status(ctx, LK_FEATURE_KT_CSI, (enum lk_feature_status) 999) != -1 || errno != EINVAL)
+		kbd_error(EXIT_FAILURE, 0, "lk_set_feature_status accepted invalid status");
+
+	/* Test explicit feature status overrides probing */
+	if (lk_set_feature_status(ctx, LK_FEATURE_KT_CSI, LK_FEATURE_SUPPORTED) != 0)
+		kbd_error(EXIT_FAILURE, 0, "lk_set_feature_status failed");
+	reset(PROBE_UNSUPPORTED);
+	if (lk_check_features(ctx, TEST_CONSOLE_FD) != 0 ||
+	    lk_get_feature_status(ctx, LK_FEATURE_KT_CSI) != LK_FEATURE_SUPPORTED ||
+	    calls_probe != 0)
+		kbd_error(EXIT_FAILURE, 0, "probe overwrote explicit supported status");
+
+	if (lk_set_feature_status(ctx, LK_FEATURE_KT_CSI, LK_FEATURE_UNSUPPORTED) != 0)
+		kbd_error(EXIT_FAILURE, 0, "lk_set_feature_status failed");
+	reset(PROBE_SUPPORTED);
+	if (lk_check_features(ctx, TEST_CONSOLE_FD) != 0 ||
+	    lk_get_feature_status(ctx, LK_FEATURE_KT_CSI) != LK_FEATURE_UNSUPPORTED ||
+	    calls_probe != 0)
+		kbd_error(EXIT_FAILURE, 0, "probe overwrote explicit unsupported status");
 
 	check_result(ctx, PROBE_SUPPORTED, LK_FEATURE_SUPPORTED, 0);
 	check_result(ctx, PROBE_UNSUPPORTED, LK_FEATURE_UNSUPPORTED, 0);
