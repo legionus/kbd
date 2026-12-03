@@ -29,7 +29,7 @@ noinst_HEADERS = include/kbd/reallocarray.h
 
 EXTRA_DIST = \
 	wctomb.c \
-	totextmode.c README.cad README.init README.openvt \
+	totextmode.c README.cad README.init \
 	cad
 
 getunimap_CFLAGS = $(AM_CFLAGS) -DUSE_LIBC

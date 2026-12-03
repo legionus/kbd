@@ -19,7 +19,7 @@ specified then the environment variable $SHELL is used.
 .TP
 \fB\-c\fR, \fB\-\-console\fR=\fI\,VTNUMBER\/\fR
 Use the given VT number and not the first available. Note you
-must have write access to the supplied VT for this to work.
+must have read/write access to the supplied VT for this to work.
 .TP
 \fB\-f\fR, \fB\-\-force\fR
 Force opening a VT without checking whether it is already in use.
@@ -74,6 +74,11 @@ option uses
 and therefore bypasses normal password authentication for the detected user.
 It is intended only for controlled init or keyboard-request configurations.
 Use a normal authenticated login command when authentication is required.
+.PP
+Opening a new VT requires either root privileges or read/write access to
+the target VT device and an accessible console file descriptor.
+.B openvt
+is not intended to be installed setuid root.
 .SH EXAMPLES
 .B openvt
 can be used to start a shell on the next free VT, by using the command:
