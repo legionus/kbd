@@ -1,0 +1,39 @@
+# Modifier-aware CSI variant of AltGr function keys F1-F12 for
+# linux-with-modeshift-altgr.inc.
+#
+altgr         keycode  59 = Csi_F1
+altgr shift   keycode  59 = Csi_F1
+altgr control keycode  59 = Csi_F1
+altgr         keycode  60 = Csi_F2
+altgr shift   keycode  60 = Csi_F2
+altgr control keycode  60 = Csi_F2
+altgr         keycode  61 = Csi_F3
+altgr shift   keycode  61 = Csi_F3
+altgr control keycode  61 = Csi_F3
+altgr         keycode  62 = Csi_F4
+altgr shift   keycode  62 = Csi_F4
+altgr control keycode  62 = Csi_F4
+altgr         keycode  63 = Csi_F5
+altgr shift   keycode  63 = Csi_F5
+altgr control keycode  63 = Csi_F5
+altgr         keycode  64 = Csi_F6
+altgr shift   keycode  64 = Csi_F6
+altgr control keycode  64 = Csi_F6
+altgr         keycode  65 = Csi_F7
+altgr shift   keycode  65 = Csi_F7
+altgr control keycode  65 = Csi_F7
+altgr         keycode  66 = Csi_F8
+altgr shift   keycode  66 = Csi_F8
+altgr control keycode  66 = Csi_F8
+altgr         keycode  67 = Csi_F9
+altgr shift   keycode  67 = Csi_F9
+altgr control keycode  67 = Csi_F9
+altgr         keycode  68 = Csi_F10
+altgr shift   keycode  68 = Csi_F10
+altgr control keycode  68 = Csi_F10
+altgr         keycode  87 = Csi_F11
+altgr shift   keycode  87 = Csi_F11
+altgr control keycode  87 = Csi_F11
+altgr         keycode  88 = Csi_F12
+altgr shift   keycode  88 = Csi_F12
+altgr control keycode  88 = Csi_F12

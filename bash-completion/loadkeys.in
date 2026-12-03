@@ -89,6 +89,10 @@ _loadkeys_module()
 			fi
 			return 0
 			;;
+		'--feature'|'--no-feature')
+			COMPREPLY=( $(compgen -W "auto KT_CSI" -- "$cur") )
+			return 0
+			;;
 		'-h'|'--help'|'-V'|'--version')
 			return 0
 			;;
@@ -102,6 +106,8 @@ _loadkeys_module()
 				-b --bkeymap
 				-c --clearcompose
 				-d --default
+				--feature
+				--no-feature
 				-m --mktable
 				-p --parse
 				-s --clearstrings

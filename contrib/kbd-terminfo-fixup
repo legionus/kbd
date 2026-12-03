@@ -1,0 +1,367 @@
+#!/bin/sh
+# kbd-terminfo-fixup - Update terminfo when new kbd keysym bindings are used
+#
+# This script handles two terminfo mismatches:
+#
+# 1. The Linux console has a long-standing discrepancy where F1-F5 use
+#    non-standard sequences (\e[[A through \e[[E) and Shift+F1-F8 use
+#    legacy F13-F20 sequences (\e[25~ through \e[34~), while Linux 7.1+
+#    KT_CSI / KT_CUR keysyms (Csi_F1-Csi_F12, Csi_Home, Csi_Insert,
+#    Csi_Delete, Csi_End, Csi_PgUp, Csi_PgDn, and modifier-aware cursor
+#    keys) emit standard CSI sequences with xterm-style modifier parameters.
+#
+# 2. The Backtab keysym produces the standard \e[Z sequence, but the
+#    linux terminfo entry expects \e^I (ESC + Tab).
+#
+# This script detects when these keysyms are in use and installs a
+# modified "linux" terminfo entry in /etc/terminfo so applications can
+# correctly recognize them.
+#
+# The override is always rebuilt from the distribution's pristine entry
+# (never from the active search path, which may include a previous
+# override), so fixups that are no longer needed are automatically
+# dropped when the keymap changes. The generated entry is tagged with a
+# "(kbd-terminfo-fixup)" marker in its description; an existing
+# /etc/terminfo/l/linux without that marker is considered the
+# administrator's own and is never modified or removed.
+#
+# Some applications may recognize these sequences regardless of terminfo,
+# but not all do. This ensures consistent behavior across all
+# terminfo-aware applications.
+#
+# Note: ncurses 6.6-20261128 and newer provide TERM=linux-csi and
+# TERM=linux7.1 entries for these sequences. This script is provided for
+# environments using older terminfo or keeping TERM=linux.
+#
+# Usage: kbd-terminfo-fixup [--update | --remove | --check]
+#
+# Options:
+#   --update    Create/update terminfo if CSI keysyms detected (default)
+#   --remove    Remove system terminfo override
+#   --check     Check if CSI keysyms are in use (exit 0 if yes)
+
+set -e
+
+TERMINFO_DIR="${TERMINFO_DIR:-/etc/terminfo}"
+MARKER="kbd-terminfo-fixup"
+
+# Dump active key bindings one (modifier, keycode) per line, excluding
+# function string definitions where "string Backtab = ..." is present even
+# when Backtab is not bound to any key.
+dump_key_bindings() {
+    dumpkeys -1 --keys-only 2>/dev/null || dumpkeys --keys-only 2>/dev/null || true
+}
+
+# Check which Csi_* keysyms are in use
+detect_csi_keys() {
+    printf '%s\n' "$1" | grep -woE 'Csi_[A-Za-z0-9_]+' | sort -u
+}
+
+# Check if Backtab keysym is in use
+detect_backtab() {
+    if printf '%s\n' "$1" | grep -qw 'Backtab'; then
+        echo "Backtab"
+    fi
+}
+
+# Map function key number (1..12) to its CSI tilde parameter (11..24)
+csi_fn_param() {
+    case "$1" in
+        1|2|3|4|5)   echo "$((10 + $1))" ;;
+        6|7|8|9|10)  echo "$((11 + $1))" ;;
+        11|12)       echo "$((12 + $1))" ;;
+        *)           return 1 ;;
+    esac
+}
+
+# Emit desired "cap=value" lines for all detected CSI and Backtab bindings
+collect_desired_caps() {
+    keys="$1"
+    csi_keys="$2"
+    backtab="$3"
+
+    if [ -n "$backtab" ]; then
+        echo 'kcbt=\E[Z'
+    fi
+
+    if [ -z "$csi_keys" ]; then
+        return 0
+    fi
+
+    # Function keys Csi_F1..Csi_F12
+    for fnum in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        sym="Csi_F${fnum}"
+        printf '%s\n' "$csi_keys" | grep -qx "$sym" || continue
+        c=$(csi_fn_param "$fnum")
+
+        # Unmodified (plain) and Ctrl+Shift (which falls back to plain in kernel)
+        if printf '%s\n' "$keys" | grep -qE "^[[:space:]]*(plain[[:space:]]+)?keycode[[:space:]]+[0-9]+[[:space:]]*=[[:space:]]*${sym}([[:space:]]|\$)"; then
+            echo "kf${fnum}=\\E[${c}~"
+            echo "kf$((36 + fnum))=\\E[${c};6~"
+        fi
+
+        # Shift+F1..F12 -> kf13..kf24
+        if printf '%s\n' "$keys" | grep -qE "^[[:space:]]*shift[[:space:]]+keycode[[:space:]]+[0-9]+[[:space:]]*=[[:space:]]*${sym}([[:space:]]|\$)"; then
+            echo "kf$((12 + fnum))=\\E[${c};2~"
+        fi
+
+        # Ctrl+F1..F12 -> kf25..kf36
+        if printf '%s\n' "$keys" | grep -qE "^[[:space:]]*control[[:space:]]+keycode[[:space:]]+[0-9]+[[:space:]]*=[[:space:]]*${sym}([[:space:]]|\$)"; then
+            echo "kf$((24 + fnum))=\\E[${c};5~"
+        fi
+
+        # Alt+F1..F12 -> kf49..kf60 (e.g. XKB keymaps where only Ctrl+Alt switches VT)
+        if printf '%s\n' "$keys" | grep -qE "^[[:space:]]*alt[[:space:]]+keycode[[:space:]]+[0-9]+[[:space:]]*=[[:space:]]*${sym}([[:space:]]|\$)"; then
+            echo "kf$((48 + fnum))=\\E[${c};3~"
+            if [ "$fnum" -le 3 ]; then
+                echo "kf$((60 + fnum))=\\E[${c};4~"
+            fi
+        fi
+    done
+
+    # Navigation / editing keys: Csi_Home..Csi_PgDn (\E[1..6;<mod>~)
+    for pair in "Csi_Home:kHOM:1" "Csi_Insert:kIC:2" "Csi_Delete:kDC:3" \
+                "Csi_End:kEND:4" "Csi_PgUp:kPRV:5" "Csi_PgDn:kNXT:6"; do
+        sym="${pair%%:*}"
+        rest="${pair#*:}"
+        cap="${rest%%:*}"
+        c="${rest#*:}"
+        if printf '%s\n' "$csi_keys" | grep -qx "$sym"; then
+            echo "${cap}=\\E[${c};2~"
+            for mod in 3 4 5 6 7; do
+                echo "${cap}${mod}=\\E[${c};${mod}~"
+            done
+        fi
+    done
+
+    # When KT_CSI is active in the kernel, KT_CUR cursor keys also encode modifiers
+    for pair in "Up:kUP:A" "Down:kDN:B" "Right:kRIT:C" "Left:kLFT:D"; do
+        sym="${pair%%:*}"
+        rest="${pair#*:}"
+        cap="${rest%%:*}"
+        dir="${rest#*:}"
+        if printf '%s\n' "$keys" | grep -qw "$sym"; then
+            echo "${cap}=\\E[1;2${dir}"
+            for mod in 3 4 5 6 7; do
+                echo "${cap}${mod}=\\E[1;${mod}${dir}"
+            done
+            if [ "$sym" = "Up" ]; then
+                echo "kri=\\E[1;2A"
+            elif [ "$sym" = "Down" ]; then
+                echo "kind=\\E[1;2B"
+            fi
+        fi
+    done
+}
+
+# Apply "cap=value" lines to a pristine "infocmp -1 -x" entry, updating
+# existing capabilities in place and appending any newly added ones.
+apply_caps() {
+    pristine_text="$1"
+    caps_text="$2"
+
+    printf '%s\n' "$pristine_text" | CAPS="$caps_text" awk '
+        BEGIN {
+            n_lines = split(ENVIRON["CAPS"], lines, "\n")
+            for (i = 1; i <= n_lines; i++) {
+                eq = index(lines[i], "=")
+                if (eq > 0) {
+                    k = substr(lines[i], 1, eq - 1)
+                    v = substr(lines[i], eq + 1)
+                    if (!(k in want)) {
+                        order[++n] = k
+                    }
+                    want[k] = v
+                }
+            }
+        }
+        {
+            if ($0 ~ /^\t[A-Za-z0-9_]+=.*,$/ ) {
+                line = substr($0, 2, length($0) - 2)
+                eq = index(line, "=")
+                if (eq > 0) {
+                    k = substr(line, 1, eq - 1)
+                    if (k in want) {
+                        print "\t" k "=" want[k] ","
+                        seen[k] = 1
+                        next
+                    }
+                }
+            }
+            print $0
+        }
+        END {
+            for (i = 1; i <= n; i++) {
+                k = order[i]
+                if (!(k in seen)) {
+                    print "\t" k "=" want[k] ","
+                }
+            }
+        }
+    '
+}
+
+# The compiled entry stores the description string verbatim, so the
+# marker added by this script can be detected with a plain grep.
+override_is_ours() {
+    grep -q "(${MARKER})" "${TERMINFO_DIR}/l/linux" 2>/dev/null
+}
+
+# Print the distribution's pristine "linux" entry, one capability per
+# line, bypassing $TERMINFO_DIR so we never read back our own override.
+pristine_entry() {
+    for dir in /usr/share/terminfo /lib/terminfo /usr/lib/terminfo; do
+        if [ -e "$dir/l/linux" ]; then
+            TERMINFO="$dir" infocmp -1 -x linux 2>/dev/null || true
+            return 0
+        fi
+    done
+    # Unusual layout: fall back to the default search path
+    infocmp -1 -x linux 2>/dev/null || true
+}
+
+# Tag the entry description so we can recognize our own override later
+add_marker() {
+    sed "/^linux|/{/(${MARKER})/!s/,\$/ (${MARKER}),/;}"
+}
+
+do_check() {
+    keys=$(dump_key_bindings)
+    csi_keys=$(detect_csi_keys "$keys")
+    backtab=$(detect_backtab "$keys")
+    if [ -n "$csi_keys" ] || [ -n "$backtab" ]; then
+        [ -n "$csi_keys" ] && echo "CSI keysyms in use:" $csi_keys
+        [ -n "$backtab" ] && echo "Backtab keysym in use"
+        return 0
+    else
+        echo "No CSI keysyms or Backtab detected"
+        return 1
+    fi
+}
+
+do_update() {
+    target="${TERMINFO_DIR}/l/linux"
+
+    # Never touch an override file we did not create
+    if [ -f "$target" ] && ! override_is_ours; then
+        echo "$target was not created by this script; leaving it alone"
+        return 0
+    fi
+
+    keys=$(dump_key_bindings)
+    csi_keys=$(detect_csi_keys "$keys")
+    backtab=$(detect_backtab "$keys")
+
+    if [ -z "$csi_keys" ] && [ -z "$backtab" ]; then
+        # No CSI keys or Backtab - remove override if present
+        do_remove quiet
+        return 0
+    fi
+
+    pristine=$(pristine_entry)
+    if [ -z "$pristine" ]; then
+        echo "Cannot read the 'linux' terminfo entry" >&2
+        return 1
+    fi
+
+    caps=$(collect_desired_caps "$keys" "$csi_keys" "$backtab")
+    desired=$(apply_caps "$pristine" "$caps")
+
+    if [ "$desired" = "$pristine" ]; then
+        # The distribution entry already has the right sequences
+        do_remove quiet
+        echo "Terminfo already has correct sequences"
+        return 0
+    fi
+
+    desired=$(printf '%s\n' "$desired" | add_marker)
+
+    # Skip rewriting if our existing override is already up to date
+    if [ -f "$target" ]; then
+        current_sorted=$(TERMINFO="$TERMINFO_DIR" infocmp -1 -x linux 2>/dev/null | grep -v '^#' | sort || true)
+        desired_sorted=$(printf '%s\n' "$desired" | grep -v '^#' | sort || true)
+        if [ "$desired_sorted" = "$current_sorted" ]; then
+            echo "Terminfo already up to date"
+            return 0
+        fi
+    fi
+
+    echo "Updating terminfo for:" $csi_keys $backtab
+
+    # Create terminfo directory if needed
+    mkdir -p "${TERMINFO_DIR}/l"
+
+    # Compile the modified terminfo
+    printf '%s\n' "$desired" | tic -x -o "$TERMINFO_DIR" -
+
+    echo "Terminfo updated in $target"
+}
+
+do_remove() {
+    quiet="${1:-}"
+    target="${TERMINFO_DIR}/l/linux"
+    if [ ! -f "$target" ]; then
+        [ "$quiet" = "quiet" ] || echo "No system terminfo override found"
+        return 0
+    fi
+    if ! override_is_ours; then
+        [ "$quiet" = "quiet" ] || echo "$target was not created by this script; leaving it alone"
+        return 0
+    fi
+    rm -f "$target"
+    [ "$quiet" = "quiet" ] || echo "Removed $target"
+    # Clean up the subdirectory if empty, but leave $TERMINFO_DIR
+    # itself alone: it usually belongs to the distribution
+    rmdir "${TERMINFO_DIR}/l" 2>/dev/null || true
+}
+
+show_usage() {
+    cat <<EOF
+Usage: kbd-terminfo-fixup [--update | --remove | --check]
+
+Update system terminfo when new kbd keysym bindings are used.
+
+Options:
+  --update    Create/update terminfo if new keysyms detected, or remove
+              the override if not (default)
+  --remove    Remove system terminfo override
+  --check     Check if new keysyms are in use
+
+This script handles two cases:
+
+1. The Linux console has a long-standing discrepancy where F1-F5 use
+   non-standard sequences (\e[[A through \e[[E) and Shift+F1-F8 use
+   legacy F13-F20 sequences (\e[25~ through \e[34~), while Linux 7.1+
+   KT_CSI / KT_CUR keysyms (Csi_F1-Csi_F12, Csi_Home, Csi_Insert,
+   Csi_Delete, Csi_End, Csi_PgUp, Csi_PgDn, and modifier-aware cursor
+   keys) emit standard CSI sequences with xterm-style modifier parameters.
+
+2. The Backtab keysym produces the standard backtab sequence \e[Z,
+   but the linux terminfo entry expects \e^I (ESC + Tab).
+
+This script detects when these keysyms are in use and installs a
+modified "linux" terminfo entry accordingly.
+
+Some applications may recognize these sequences regardless of terminfo,
+but not all do. This ensures consistent behavior across all
+terminfo-aware applications.
+
+The modified entry is rebuilt from the distribution's pristine terminfo
+entry, installed to /etc/terminfo/ (which takes precedence over the
+default system entry), and tagged with a "($MARKER)" marker
+in its description. An /etc/terminfo/l/linux file without that marker
+is treated as the administrator's own and is never touched.
+EOF
+}
+
+case "${1:---update}" in
+    --update)  do_update ;;
+    --remove)  do_remove ;;
+    --check)   do_check ;;
+    --help|-h) show_usage ;;
+    *)
+        echo "Unknown option: $1" >&2
+        show_usage >&2
+        exit 1
+        ;;
+esac

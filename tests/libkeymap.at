@@ -403,3 +403,13 @@ AT_SETUP([test 69 (lk_array overflow and keymap bounds validation)])
 AT_KEYWORDS([libkeymap unittest])
 UNITTEST_MEMCHECK([$abs_builddir/libkeymap/libkeymap-test69])
 AT_CLEANUP
+
+AT_SETUP([test 70 (probe kernel keymap features)])
+AT_KEYWORDS([libkeymap unittest])
+UNITTEST_MEMCHECK([$abs_builddir/libkeymap/libkeymap-test70])
+AT_CLEANUP
+
+AT_SETUP([test 71 (conditional keymap includes)])
+AT_KEYWORDS([libkeymap unittest])
+UNITTEST_MEMCHECK([$abs_builddir/libkeymap/libkeymap-test71])
+AT_CLEANUP

@@ -60,6 +60,8 @@ noinst_PROGRAMS = \
 	libkeymap-test52 \
 	libkeymap-test53 \
 	libkeymap-test69 \
+	libkeymap-test70 \
+	libkeymap-test71 \
 	$(NULL)
 
 if USE_XKB

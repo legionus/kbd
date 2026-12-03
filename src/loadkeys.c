@@ -63,9 +63,57 @@ usage(int rc, const struct kbd_help *options)
 	exit(rc);
 }
 
+static void
+apply_feature(struct lk_ctx *ctx, int *auto_features, const char *name, int enable)
+{
+	enum lk_feature feat;
+
+	if (!strcmp(name, "auto")) {
+		*auto_features = enable;
+		if (enable) {
+			for (int f = 0; f < LK_FEATURE_COUNT; f++)
+				lk_set_feature_status(ctx, (enum lk_feature) f,
+						      LK_FEATURE_UNCHECKED);
+		}
+		return;
+	}
+
+	feat = lk_feature_from_name(name);
+	if (feat == LK_FEATURE_COUNT)
+		kbd_error(EXIT_FAILURE, 0, _("Unknown keymap feature: '%s'"), name);
+
+	lk_set_feature_status(ctx, feat, enable ? LK_FEATURE_SUPPORTED : LK_FEATURE_UNSUPPORTED);
+}
+
+static void
+parse_features_env(struct lk_ctx *ctx, int *auto_features)
+{
+	char *env, *str, *p, *saveptr = NULL;
+
+	env = getenv("LOADKEYS_FEATURES");
+	if (!env || !*env)
+		return;
+
+	str = strdup(env);
+	if (!str)
+		kbd_error(EXIT_FAILURE, errno, "strdup");
+
+	for (p = strtok_r(str, ",", &saveptr); p; p = strtok_r(NULL, ",", &saveptr)) {
+		if (!*p)
+			continue;
+		if (*p == '-')
+			apply_feature(ctx, auto_features, p + 1, 0);
+		else
+			apply_feature(ctx, auto_features, p, 1);
+	}
+
+	free(str);
+}
+
 int main(int argc, char *argv[])
 {
 	int options = 0;
+	int auto_features = 0;
 	lk_table_shape table_shape = LK_SHAPE_DEFAULT;
 
 	const char *const *dirpath;
@@ -120,6 +168,8 @@ int main(int argc, char *argv[])
 		{ "xkb-options", required_argument, NULL, 5 },
 		{ "xkb-locale", required_argument, NULL, 6 },
 #endif
+		{ "feature", required_argument, NULL, 7 },
+		{ "no-feature", required_argument, NULL, 8 },
 		{ NULL, 0, NULL, 0 }
 	};
 	const struct kbd_help opthelp[] = {
@@ -130,6 +180,8 @@ int main(int argc, char *argv[])
 		{ "--xkb-options=STR",     _("Adds an option used to choose component names.") },
 		{ "--xkb-locale=LOCALE",   _("Use LOCALE to search an appropriate compose file.") },
 #endif
+		{ "--feature=NAME",        _("enable keymap feature (or 'auto' to probe).") },
+		{ "--no-feature=NAME",     _("disable keymap feature.") },
 		{ "-C, --console=DEV",     _("the console device to be used.") },
 		{ "-a, --ascii",           _("force conversion to ASCII.") },
 		{ "-b, --bkeymap",         _("output a binary keymap to stdout.") },
@@ -162,11 +214,19 @@ int main(int argc, char *argv[])
 		exit(EXIT_FAILURE);
 	}
 
+	parse_features_env(ctx, &auto_features);
+
 	if (!(fctx = kbdfile_context_new()))
 		kbd_error(EXIT_FAILURE, errno, _("Unable to create kbdfile context"));
 
 	while ((c = getopt_long(argc, argv, short_opts, long_opts, NULL)) != -1) {
 		switch (c) {
+			case 7:
+				apply_feature(ctx, &auto_features, optarg, 1);
+				break;
+			case 8:
+				apply_feature(ctx, &auto_features, optarg, 0);
+				break;
 #ifdef USE_XKB
 			case 2:
 				xkeymap_params.model = optarg;
@@ -277,6 +337,16 @@ int main(int argc, char *argv[])
 	}
 
 	lk_set_parser_flags(ctx, flags);
+
+	/*
+	 * Probe kernel keymap capabilities only when requested via
+	 * --feature=auto or LOADKEYS_FEATURES=auto and talking to a target
+	 * console. Skip probing in parse-only/offline modes; unprobed
+	 * features evaluate to disabled unless explicitly enabled.
+	 */
+	if (auto_features && fd >= 0 && !(options & OPT_P) &&
+	    lk_check_features(ctx, fd) < 0)
+		kbd_error(EXIT_FAILURE, errno, _("Unable to check console keymap features"));
 
 	dirpath = dirpath1;
 	if ((ev = getenv("LOADKEYS_KEYMAP_PATH")) != NULL) {
