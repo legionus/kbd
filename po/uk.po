@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kbd 2.10-rc1\n"
 "Report-Msgid-Bugs-To: Alexey Gladkov <gladkov.alexey@gmail.com>\n"
-"POT-Creation-Date: 2026-05-25 09:14+0200\n"
+"POT-Creation-Date: 2026-12-09 18:51+0100\n"
 "PO-Revision-Date: 2026-05-10 19:00+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #: src/chvt.c:55 src/clrunimap.c:44 src/deallocvt.c:49 src/dumpkeys.c:98
 #: src/fgconsole.c:46 src/getunimap.c:64 src/kbd_mode.c:94 src/kbdinfo.c:65
-#: src/loadkeys.c:133 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
+#: src/loadkeys.c:185 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
 #: src/setkeycodes.c:86 src/setlogcons.c:56 src/setmetamode.c:90
 #: src/setpalette.c:40 src/setvtrgb.c:157 src/showconsolefont.c:133
 msgid "the console device to be used."
@@ -37,7 +37,7 @@ msgstr "консольний пристрій, який буде викорис�
 
 #: src/chvt.c:56 src/clrunimap.c:46 src/deallocvt.c:50 src/dumpkeys.c:101
 #: src/fgconsole.c:49 src/getkeycodes.c:47 src/getunimap.c:66 src/kbd_mode.c:96
-#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:146 src/loadunimap.c:58
+#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:198 src/loadunimap.c:58
 #: src/mapscrn.c:57 src/openvt.c:318 src/outpsfheader.c:40 src/screendump.c:64
 #: src/setfont.c:190 src/setkeycodes.c:88 src/setleds.c:217 src/setlogcons.c:58
 #: src/setmetamode.c:92 src/setpalette.c:42 src/setvtrgb.c:159
@@ -47,7 +47,7 @@ msgstr "вивести це повідомлення щодо використа
 
 #: src/chvt.c:57 src/clrunimap.c:45 src/deallocvt.c:51 src/dumpkeys.c:100
 #: src/fgconsole.c:48 src/getkeycodes.c:48 src/getunimap.c:65 src/kbd_mode.c:95
-#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:145 src/loadunimap.c:57
+#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:197 src/loadunimap.c:57
 #: src/mapscrn.c:56 src/openvt.c:317 src/outpsfheader.c:39 src/screendump.c:63
 #: src/setfont.c:189 src/setkeycodes.c:87 src/setleds.c:215 src/setlogcons.c:57
 #: src/setmetamode.c:91 src/setpalette.c:41 src/setvtrgb.c:158
@@ -62,7 +62,7 @@ msgstr "Недостатньо аргументів."
 #: src/chvt.c:88 src/clrunimap.c:72 src/deallocvt.c:80 src/dumpkeys.c:170
 #: src/fgconsole.c:74 src/getkeycodes.c:67 src/getunimap.c:94
 #: src/kbd_mode.c:153 src/kbdinfo.c:100 src/libcommon/getfd.c:88
-#: src/loadkeys.c:252 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
+#: src/loadkeys.c:312 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
 #: src/resizecons.c:168 src/setfont.c:321 src/setkeycodes.c:117
 #: src/setlogcons.c:96 src/setmetamode.c:116 src/setpalette.c:80
 #: src/setvesablank.c:31 src/setvtrgb.c:202 src/showconsolefont.c:173
@@ -176,18 +176,18 @@ msgid ""
 "interpret character action codes to be from the specified character set."
 msgstr "інтерпретувати коди дій у символах як у вказаному наборі символів."
 
-#: src/dumpkeys.c:99 src/loadkeys.c:144 src/mapscrn.c:55 src/openvt.c:316
+#: src/dumpkeys.c:99 src/loadkeys.c:196 src/mapscrn.c:55 src/openvt.c:316
 #: src/setfont.c:188 src/setleds.c:216 src/showconsolefont.c:135
 msgid "be more verbose."
 msgstr "виводити докладнішу інформацію."
 
-#: src/dumpkeys.c:145 src/libkeymap/parser.y:202
+#: src/dumpkeys.c:145 src/libkeymap/parser.y:242
 #, c-format
 msgid "unknown charset %s - ignoring charset request\n"
 msgstr "невідомий набір символів %s - вказування набору символів ігнорується\n"
 
 #: src/dumpkeys.c:174 src/kbd_mode.c:158 src/kbd_mode.c:167 src/kbdinfo.c:117
-#: src/loadkeys.c:256 src/showconsolefont.c:176 src/showkey.c:33
+#: src/loadkeys.c:316 src/showconsolefont.c:176 src/showkey.c:33
 msgid "Unable to read keyboard mode"
 msgstr "Не вдалося прочитати режим клавіатури"
 
@@ -328,15 +328,15 @@ msgstr ""
 "   або: %1$s [параметр...] gkbled  [scrolllock|numlock|capslock]\n"
 
 #: src/kbdinfo.c:29
-#, c-format
+#, fuzzy, c-format
 msgid ""
-"The utility allows to read and check various parameters\n"
+"The utility allows reading and checking various parameters\n"
 "of the keyboard and virtual console.\n"
 msgstr ""
 "Програма надає змогу читати і перевіряти різноманітні параметри\n"
 "клавіатури і віртуальної консолі.\n"
 
-#: src/kbdinfo.c:104 src/loadkeys.c:258
+#: src/kbdinfo.c:104 src/loadkeys.c:318
 msgid "Unable to read console mode"
 msgstr "Не вдалося прочитати режим консолі"
 
@@ -400,7 +400,7 @@ msgstr ""
 msgid "do not set new values, but only display the current ones."
 msgstr "не встановлювати нові значення, а лише показати поточні."
 
-#: src/kbdrate.c:352 src/loadkeys.c:142
+#: src/kbdrate.c:352 src/loadkeys.c:194
 msgid "suppress all normal output."
 msgstr "придушити усе звичайне виведення."
 
@@ -469,56 +469,56 @@ msgstr "не вдалося приготувати засіб розпакува
 msgid "%s: unable to decompress stream: %s"
 msgstr "%s: не вдалося розпакувати потік: %s"
 
-#: src/libkeymap/analyze.l:41
+#: src/libkeymap/analyze.l:42
 msgid "includes are nested too deeply"
 msgstr "занадто високий рівень вкладеності включення"
 
-#: src/libkeymap/analyze.l:148 src/libkeymap/analyze.l:224
-#: src/libkeymap/analyze.l:265 src/libkeymap/analyze.l:401
+#: src/libkeymap/analyze.l:149 src/libkeymap/analyze.l:225
+#: src/libkeymap/analyze.l:266 src/libkeymap/analyze.l:431
 #: src/libkeymap/common.c:164 src/libkeymap/diacr.c:48 src/libkeymap/diacr.c:59
 #: src/libkeymap/diacr.c:73 src/libkeymap/diacr.c:84 src/libkeymap/func.c:46
 #: src/libkeymap/func.c:52 src/libkeymap/kmap.c:60 src/libkeymap/kmap.c:68
-#: src/libkeymap/loadkeys.c:160 src/libkeymap/parser.y:315
-#: src/libkeymap/parser.y:402 src/screendump.c:120 src/screendump.c:123
-#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:566
-#: src/xkbsupport.c:573 src/xkbsupport.c:910
+#: src/libkeymap/loadkeys.c:161 src/libkeymap/parser.y:376
+#: src/libkeymap/parser.y:480 src/screendump.c:120 src/screendump.c:123
+#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:660
+#: src/xkbsupport.c:667 src/xkbsupport.c:1258
 msgid "out of memory"
 msgstr "недостатньо пам'яті"
 
-#: src/libkeymap/analyze.l:261
+#: src/libkeymap/analyze.l:262
 #, c-format
 msgid "switching to %s"
 msgstr "перемикання на %s"
 
-#: src/libkeymap/analyze.l:272
+#: src/libkeymap/analyze.l:273
 #, c-format
 msgid "cannot open include file %s"
 msgstr "не вдалося відкрити включений файл %s"
 
-#: src/libkeymap/analyze.l:292
+#: src/libkeymap/analyze.l:314
 #, c-format
 msgid "unable to parse number: %s"
 msgstr "не вдалося обробити число: %s"
 
-#: src/libkeymap/analyze.l:297
+#: src/libkeymap/analyze.l:319
 #, c-format
 msgid "value must be a positive number: %s"
 msgstr "значення має бути додатним числом: %s"
 
-#: src/libkeymap/analyze.l:302
+#: src/libkeymap/analyze.l:324
 #, c-format
 msgid "value must be less than %lld: %s"
 msgstr "значення має бути меншим за %lld: %s"
 
-#: src/libkeymap/analyze.l:336
+#: src/libkeymap/analyze.l:358
 msgid "string too long"
 msgstr "надто довгий рядок"
 
-#: src/libkeymap/analyze.l:418
+#: src/libkeymap/analyze.l:451
 msgid "expected filename between quotes"
 msgstr "мало бути вказано назву файла у лапках"
 
-#: src/libkeymap/analyze.l:457
+#: src/libkeymap/analyze.l:490
 #, c-format
 msgid "unicode keysym out of range: %s"
 msgstr "номер символу unicode поза межами діапазону: %s"
@@ -529,27 +529,27 @@ msgid "unable to initialize array: %s"
 msgstr "не вдалося ініціалізувати масив: %s"
 
 #: src/libkeymap/diacr.c:30 src/libkeymap/diacr.c:98
-#, c-format
-msgid "Index %d in the accent table does not exist"
+#, fuzzy, c-format
+msgid "Index %u in the accent table does not exist"
 msgstr "Індексу %d у таблиці акцентів не існує"
 
 #: src/libkeymap/diacr.c:105
 msgid "Unable to remove item from the diacritical table"
 msgstr "Не вдалося вилучити запис із таблиці діакритичних символів"
 
-#: src/libkeymap/dump.c:85 src/libkeymap/loadkeys.c:30
-#, c-format
-msgid "can not bind key %d to value %d because it is too large"
+#: src/libkeymap/dump.c:94 src/libkeymap/loadkeys.c:31
+#, fuzzy, c-format
+msgid "can not bind key %u to value %d because it is too large"
 msgstr ""
 "не вдалося прив’язати клавішу %d до значення %d, оскільки воно є надто "
 "великим"
 
-#: src/libkeymap/dump.c:97 src/libkfont/mapscrn.c:253
+#: src/libkeymap/dump.c:106 src/libkfont/mapscrn.c:253
 #: src/libkfont/mapscrn.c:258
 msgid "Error writing map to file"
 msgstr "Помилка запису у файл"
 
-#: src/libkeymap/dump.c:546
+#: src/libkeymap/dump.c:558
 #, c-format
 msgid "impossible: not meta?\n"
 msgstr "неможливо: не `meta'?\n"
@@ -594,13 +594,13 @@ msgid "KDGKBDIACR(UC): %s: Unable to get accent table"
 msgstr "KDGKBDIACR(UC): %s: не вдалося отримати таблицю акцентів"
 
 #: src/libkeymap/kmap.c:82 src/libkeymap/kmap.c:100
-#, c-format
-msgid "unable to get keymap %d"
+#, fuzzy, c-format
+msgid "unable to get keymap %u"
 msgstr "не вдалося отримати розкладку %d"
 
 #: src/libkeymap/kmap.c:108
-#, c-format
-msgid "unable to unset key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to unset key %u for table %u"
 msgstr "не вдалося скасувати визначення клавіші %d для таблиці %d"
 
 #: src/libkeymap/kmap.c:124
@@ -609,108 +609,108 @@ msgid "lk_add_key called with bad keycode %d"
 msgstr "lk_add_key викликано з помилковим кодом клавіші %d"
 
 #: src/libkeymap/kmap.c:131
-#, c-format
-msgid "adding map %d for key %d violates explicit keymaps line"
+#, fuzzy, c-format
+msgid "adding map %u for key %u violates explicit keymaps line"
 msgstr ""
 "додавання розкладки %d для клавіші %d суперечить рядку явного визначення "
 "розкладки"
 
 #: src/libkeymap/kmap.c:147
-#, c-format
-msgid "unable to set key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to set key %u for table %u"
 msgstr "не вдалося визначити клавішу %d для таблиці %d"
 
-#: src/libkeymap/kmap.c:238
+#: src/libkeymap/kmap.c:239
 msgid "impossible error in lk_add_constants"
 msgstr "неможлива помилка у lk_add_constants"
 
-#: src/libkeymap/ksyms.c:178
+#: src/libkeymap/ksyms.c:179
 #, c-format
 msgid "unable to get symbol by wrong type: %d"
 msgstr "не вдалося отримати символ за помилковим типом: %d"
 
-#: src/libkeymap/ksyms.c:192
+#: src/libkeymap/ksyms.c:193
 #, c-format
 msgid "unable to get symbol of %d type by wrong index: %d"
 msgstr "не вдалося отримати символ типу %d за помилковим індексом: %d"
 
-#: src/libkeymap/ksyms.c:392
+#: src/libkeymap/ksyms.c:393
 #, c-format
 msgid "assuming %s %s"
 msgstr "припускаємо %s %s"
 
-#: src/libkeymap/ksyms.c:399
+#: src/libkeymap/ksyms.c:400
 #, c-format
 msgid "unknown keysym '%s'"
 msgstr "невідомий символ клавіші «%s»"
 
-#: src/libkeymap/loadkeys.c:43
-#, c-format
-msgid "Keymap %d: Permission denied"
+#: src/libkeymap/loadkeys.c:44
+#, fuzzy, c-format
+msgid "Keymap %u: Permission denied"
 msgstr "Розкладка %d: відмовлено у доступі"
 
-#: src/libkeymap/loadkeys.c:59
-#, c-format
-msgid "keycode %d, table %d = %d%s"
+#: src/libkeymap/loadkeys.c:60
+#, fuzzy, c-format
+msgid "keycode %u, table %u = %d%s"
 msgstr "клавіша %d, таблиця %d = %d%s"
 
-#: src/libkeymap/loadkeys.c:60
+#: src/libkeymap/loadkeys.c:61
 msgid "    FAILED"
 msgstr "    ПОМИЛКА"
 
-#: src/libkeymap/loadkeys.c:63
-#, c-format
-msgid "failed to bind key %d to value %d"
+#: src/libkeymap/loadkeys.c:64
+#, fuzzy, c-format
+msgid "failed to bind key %u to value %d"
 msgstr "не вдалося прив’язати клавішу %d до значення %d"
 
-#: src/libkeymap/loadkeys.c:79
-#, c-format
-msgid "deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:80
+#, fuzzy, c-format
+msgid "deallocate keymap %u"
 msgstr "вилучити розкладку %d"
 
-#: src/libkeymap/loadkeys.c:85
-#, c-format
-msgid "KDSKBENT: %s: could not deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:86
+#, fuzzy, c-format
+msgid "KDSKBENT: %s: could not deallocate keymap %u"
 msgstr "KDSKBENT: %s: не вдалося вилучити розкладку %d"
 
-#: src/libkeymap/loadkeys.c:102
+#: src/libkeymap/loadkeys.c:103
 #, c-format
 msgid "KDSKBENT: %s: cannot deallocate or clear keymap"
 msgstr "KDSKBENT: %s: не вдалося вилучити або спорожнити розкладку"
 
-#: src/libkeymap/loadkeys.c:118
+#: src/libkeymap/loadkeys.c:119
 #, c-format
 msgid "KDSKBMODE: %s: could not switch to Unicode mode"
 msgstr "KDSKBMODE: %s: не вдалося перемкнутися у режим Unicode"
 
-#: src/libkeymap/loadkeys.c:144
+#: src/libkeymap/loadkeys.c:145
 #, c-format
 msgid "KDSKBMODE: %sr could not return to original keyboard mode"
 msgstr ""
 "KDSKBMODE: %sr: не вдалося повернутися до початкового режиму роботи "
 "клавіатури"
 
-#: src/libkeymap/loadkeys.c:205
+#: src/libkeymap/loadkeys.c:206
 #, c-format
 msgid "failed to bind string '%s' to function %s"
 msgstr "не вдалося пов’язати рядок «%s» з функцією %s"
 
-#: src/libkeymap/loadkeys.c:215
+#: src/libkeymap/loadkeys.c:216
 #, c-format
 msgid "failed to clear string %s"
 msgstr "не вдалося спорожнити рядок %s"
 
-#: src/libkeymap/loadkeys.c:233
+#: src/libkeymap/loadkeys.c:234
 msgid "too many compose definitions"
 msgstr "занадто багато визначень сполучень"
 
-#: src/libkeymap/loadkeys.c:273
+#: src/libkeymap/loadkeys.c:274
 msgid "unable to load compose definitions because some of them are too large"
 msgstr ""
 "не вдалося завантажити визначення композицій, оскільки деякі з них є надто "
 "великими"
 
-#: src/libkeymap/loadkeys.c:302
+#: src/libkeymap/loadkeys.c:303
 #, c-format
 msgid ""
 "\n"
@@ -731,7 +731,7 @@ msgstr[3] ""
 "\n"
 "Змінено %d клавішу"
 
-#: src/libkeymap/loadkeys.c:303
+#: src/libkeymap/loadkeys.c:304
 #, c-format
 msgid "Changed %d string"
 msgid_plural "Changed %d strings"
@@ -740,7 +740,7 @@ msgstr[1] "Змінено %d рядки"
 msgstr[2] "Змінено %d рядків"
 msgstr[3] "Змінено %d рядок"
 
-#: src/libkeymap/loadkeys.c:311
+#: src/libkeymap/loadkeys.c:312
 #, c-format
 msgid "Loaded %d compose definition"
 msgid_plural "Loaded %d compose definitions"
@@ -749,26 +749,47 @@ msgstr[1] "Завантажено %d визначення сполучень"
 msgstr[2] "Завантажено %d визначень сполучень"
 msgstr[3] "Завантажено %d визначення сполучення"
 
-#: src/libkeymap/loadkeys.c:316
+#: src/libkeymap/loadkeys.c:317
 msgid "(No change in compose definitions)"
 msgstr "(Немає змін у визначеннях сполучених клавіш.)"
 
-#: src/libkeymap/parser.y:170
+#: src/libkeymap/parser.y:173
 #, c-format
 msgid "loadkeys: don't know how to compose for %s"
 msgstr "loadkeys: невідомий спосіб створення сполучення для %s"
 
-#: src/libkeymap/parser.y:265
+#: src/libkeymap/parser.y:192
+#, fuzzy, c-format
+msgid "unknown keymap feature %s"
+msgstr "невідомий символ клавіші «%s»"
+
+#: src/libkeymap/parser.y:292
+#, c-format
+msgid "keymap range %d-%d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:304
+#, c-format
+msgid "keymap number %d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:317
 #, c-format
 msgid "'%s' is not a function key symbol"
 msgstr "«%s» не є символом функціональної клавіші"
 
-#: src/libkeymap/parser.y:353
+#: src/libkeymap/parser.y:363 src/libkeymap/parser.y:431
+#: src/libkeymap/parser.y:443
 #, c-format
-msgid "too many (%ld) entries on one line"
+msgid "keycode %d out of range [0, %d], ignoring"
+msgstr ""
+
+#: src/libkeymap/parser.y:414 src/libkeymap/parser.y:475
+#, fuzzy, c-format
+msgid "too many (%zu) entries on one line"
 msgstr "занадто багато записів (%ld) в одному рядку"
 
-#: src/libkeymap/parser.y:422
+#: src/libkeymap/parser.y:500
 #, c-format
 msgid "Loading %s"
 msgstr "Завантажується «%s»"
@@ -863,17 +884,17 @@ msgstr ""
 "Версія ядра є старішою за 1.1.92\n"
 "Таблиці відповідності Unicode не завантажено."
 
-#: src/libkfont/loadunimap.c:166
+#: src/libkfont/loadunimap.c:170
 #, c-format
 msgid "%s: Glyph number (0x%x) larger than font length"
 msgstr "%s: Номер знаку (0x%x) більший ніж кількість знаків у цьому шрифті"
 
-#: src/libkfont/loadunimap.c:172
+#: src/libkfont/loadunimap.c:176
 #, c-format
 msgid "%s: Bad end of range (0x%x)\n"
 msgstr "%s: Неправильний кінець діапазону (0x%x)\n"
 
-#: src/libkfont/loadunimap.c:211
+#: src/libkfont/loadunimap.c:215
 #, c-format
 msgid ""
 "%s: Unicode range U+%x-U+%x not of the same length as font position range "
@@ -882,22 +903,22 @@ msgstr ""
 "%s: Довжина Unicode-діапазону U+%x-U+%x відрізняється від довжини діапазону "
 "шрифту 0x%x-0x%x"
 
-#: src/libkfont/loadunimap.c:236
+#: src/libkfont/loadunimap.c:240
 #, c-format
 msgid "%s: trailing junk (%s) ignored"
 msgstr "%s: сміття наприкінці (%s) ігноруємо"
 
-#: src/libkfont/loadunimap.c:265
+#: src/libkfont/loadunimap.c:269
 #, c-format
 msgid "Loading unicode map from file %s"
 msgstr "Завантажуємо unicode-схему з файла %s"
 
-#: src/libkfont/loadunimap.c:271
+#: src/libkfont/loadunimap.c:275
 #, c-format
 msgid "%s: Warning: line too long"
 msgstr "%s: попередження: надто довгий рядок"
 
-#: src/libkfont/loadunimap.c:279
+#: src/libkfont/loadunimap.c:283
 msgid ""
 "not loading empty unimap\n"
 "(if you insist: use option -f to override)"
@@ -905,7 +926,7 @@ msgstr ""
 "не можна завантажувати порожню unimap\n"
 "(якщо ви наполягаєте, скористайтесь параметром «-f»)"
 
-#: src/libkfont/loadunimap.c:301
+#: src/libkfont/loadunimap.c:305
 #, c-format
 msgid "# %d entry"
 msgid_plural "# %d entries"
@@ -914,25 +935,25 @@ msgstr[1] "# %d записи"
 msgstr[2] "# %d записів"
 msgstr[3] "# %d запис"
 
-#: src/libkfont/loadunimap.c:316 src/libkfont/mapscrn.c:100
-#: src/libkfont/mapscrn.c:230 src/loadkeys.c:341 src/openvt.c:461
+#: src/libkfont/loadunimap.c:320 src/libkfont/mapscrn.c:100
+#: src/libkfont/mapscrn.c:230 src/loadkeys.c:411 src/openvt.c:461
 #: src/psfxtable.c:120 src/psfxtable.c:127 src/psfxtable.c:136
 #: src/psfxtable.c:143
 #, c-format
 msgid "Unable to open file: %s: %m"
 msgstr "Не вдалося відкрити файл: %s: %m"
 
-#: src/libkfont/loadunimap.c:328
+#: src/libkfont/loadunimap.c:332
 #, c-format
 msgid "Saved unicode map on `%s'"
 msgstr "Збережено unicode-схему до «%s»"
 
-#: src/libkfont/loadunimap.c:377
+#: src/libkfont/loadunimap.c:381
 msgid "Appended Unicode map"
 msgstr "Додано у Unicode-схему"
 
 #: src/libkfont/mapscrn.c:94 src/libkfont/setfont.c:312
-#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:293
+#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:363
 #, c-format
 msgid "Unable to find file: %s"
 msgstr "Не вдалося знайти файл: %s"
@@ -971,98 +992,122 @@ msgstr "Не вдалося прочитати схему відображенн
 msgid "Saved screen map in `%s'"
 msgstr "Схема відображення екрана збережена у «%s»"
 
-#: src/libkfont/psffontop.c:46
+#: src/libkfont/psffontop.c:48
 msgid "short ucs2 unicode table"
 msgstr "коротка таблиця Юнікоду ucs2"
 
-#: src/libkfont/psffontop.c:67
+#: src/libkfont/psffontop.c:69
 msgid "short utf8 unicode table"
 msgstr "коротка таблиця Юнікоду utf8"
 
-#: src/libkfont/psffontop.c:70
+#: src/libkfont/psffontop.c:72
 msgid "bad utf8"
 msgstr "неправильний utf8"
 
-#: src/libkfont/psffontop.c:73
+#: src/libkfont/psffontop.c:75
 msgid "unknown utf8 error"
 msgstr "невідома помилка utf8"
 
-#: src/libkfont/psffontop.c:98
+#: src/libkfont/psffontop.c:100
 msgid "short unicode table"
 msgstr "коротка таблиця Юнікоду"
 
-#: src/libkfont/psffontop.c:173
+#: src/libkfont/psffontop.c:175
 msgid "Error reading input font"
 msgstr "Помилка читання вхідного шрифту"
 
-#: src/libkfont/psffontop.c:179
+#: src/libkfont/psffontop.c:181
 msgid "Font is too big"
 msgstr "Шрифт є надто великим"
 
-#: src/libkfont/psffontop.c:221
+#: src/libkfont/psffontop.c:223
 msgid "Bad call of readpsffont"
 msgstr "Неправильний виклик readpsffont"
 
-#: src/libkfont/psffontop.c:237
+#: src/libkfont/psffontop.c:239
 #, c-format
 msgid "Unsupported psf file mode (%d)"
 msgstr "Непідтримуваний режим файла psf (%d)"
 
-#: src/libkfont/psffontop.c:254
+#: src/libkfont/psffontop.c:256
 #, c-format
 msgid "Unsupported psf version (%d)"
 msgstr "Непідтримувана версія psf (%d)"
 
-#: src/libkfont/psffontop.c:270
+#: src/libkfont/psffontop.c:272
 msgid "zero input font length?"
 msgstr "нульова довжина вхідного шрифту?"
 
-#: src/libkfont/psffontop.c:274
+#: src/libkfont/psffontop.c:276
 msgid "zero input character size?"
 msgstr "нульовий розмір знаку на вході?"
 
-#: src/libkfont/psffontop.c:287
-#, c-format
-msgid "Input file: bad input length (%d)"
+#: src/libkfont/psffontop.c:280
+#, fuzzy, c-format
+msgid "font bitmap exceeds input length (%u)"
 msgstr "Вхідний файл: неправильна довжина вхідного файла (%d)"
 
+#: src/libkfont/psffontop.c:288
+#, c-format
+msgid "character size %u is invalid for width %u"
+msgstr ""
+
+#: src/libkfont/psffontop.c:296
+#, c-format
+msgid "character size %u does not match %ux%u font"
+msgstr ""
+
+#: src/libkfont/psffontop.c:305
+msgid "unexpected data after font bitmap"
+msgstr ""
+
 #: src/libkfont/psffontop.c:327
+#, c-format
+msgid "font position range %u+%u overflows"
+msgstr ""
+
+#: src/libkfont/psffontop.c:333
+#, c-format
+msgid "Unicode table is too large (%zu entries)"
+msgstr ""
+
+#: src/libkfont/psffontop.c:358
 msgid "Input file: trailing garbage"
 msgstr "вхідний файл: сміття наприкінці файла"
 
-#: src/libkfont/psffontop.c:364
+#: src/libkfont/psffontop.c:395
 #, c-format
 msgid "illegal unicode %d"
 msgstr "помилковий код unicode %d"
 
-#: src/libkfont/psffontop.c:468
+#: src/libkfont/psffontop.c:499
 msgid "Cannot write font file header"
 msgstr "Не вдалося записати заголовок файла шрифту"
 
-#: src/libkfont/psffontop.c:501
+#: src/libkfont/psffontop.c:532
 msgid "Cannot write font file"
 msgstr "Не вдалося записати файл шрифту"
 
-#: src/libkfont/psfxtable.c:98
+#: src/libkfont/psfxtable.c:100
 msgid "Warning: line too long"
 msgstr "Попередження: надто довгий рядок"
 
-#: src/libkfont/psfxtable.c:125
+#: src/libkfont/psfxtable.c:127
 #, c-format
 msgid "Glyph number (0x%x) past end of font"
 msgstr "Номер гліфу (0x%x) перебуває за кінцем шрифту"
 
-#: src/libkfont/psfxtable.c:129
+#: src/libkfont/psfxtable.c:131
 #, c-format
 msgid "Bad end of range (0x%x)"
 msgstr "Неправильний кінець діапазону (0x%x)"
 
-#: src/libkfont/psfxtable.c:155
+#: src/libkfont/psfxtable.c:157
 msgid ""
 "Corresponding to a range of font positions, there should be a Unicode range"
 msgstr "Діапазону позицій шрифту має відповідати певний діапазон у Unicode"
 
-#: src/libkfont/psfxtable.c:167
+#: src/libkfont/psfxtable.c:169
 #, c-format
 msgid ""
 "Unicode range U+%x-U+%x not of the same length as font position range "
@@ -1071,7 +1116,7 @@ msgstr ""
 "Довжина Unicode-діапазону U+%x-U+%x відрізняється від довжини діапазону "
 "шрифту 0x%x-0x%x"
 
-#: src/libkfont/psfxtable.c:201
+#: src/libkfont/psfxtable.c:203
 #, c-format
 msgid "trailing junk (%s) ignored"
 msgstr "сміття наприкінці (%s) ігноруємо"
@@ -1215,74 +1260,87 @@ msgstr "Користування: %s [параметр...] [файл схеми.
 msgid "Default keymap: %s\n"
 msgstr "Типова схема клавіш: %s\n"
 
-#: src/loadkeys.c:127
+#: src/loadkeys.c:83
+#, fuzzy, c-format
+msgid "Unknown keymap feature: '%s'"
+msgstr "невідомий символ клавіші «%s»"
+
+#: src/loadkeys.c:177
 msgid "Specifies model used to choose component names."
 msgstr "Визначає модель, яку буде використано для вибору назв компонентів."
 
-#: src/loadkeys.c:128
+#: src/loadkeys.c:178
 msgid "Specifies layout used to choose component names."
 msgstr "Визначає розкладку, яку буде використано для вибору назв компонентів."
 
-#: src/loadkeys.c:129
+#: src/loadkeys.c:179
 msgid "Specifies layout variant used to choose component names."
 msgstr ""
 "Визначає варіант розкладки, який буде використано для вибору назв "
 "компонентів."
 
-#: src/loadkeys.c:130
+#: src/loadkeys.c:180
 msgid "Adds an option used to choose component names."
 msgstr "Додає параметр, який буде використано для вибору назв компонентів."
 
-#: src/loadkeys.c:131
+#: src/loadkeys.c:181
 msgid "Use LOCALE to search an appropriate compose file."
 msgstr "Використати LOCALE для пошуку відповідного файла композицій."
 
-#: src/loadkeys.c:134
+#: src/loadkeys.c:183
+msgid "enable keymap feature (or 'auto' to probe)."
+msgstr ""
+
+#: src/loadkeys.c:184
+msgid "disable keymap feature."
+msgstr ""
+
+#: src/loadkeys.c:186
 msgid "force conversion to ASCII."
 msgstr "примусове перетворення до ASCII."
 
-#: src/loadkeys.c:135
+#: src/loadkeys.c:187
 msgid "output a binary keymap to stdout."
 msgstr "вивести бінарну схему клавіш до stdout."
 
-#: src/loadkeys.c:136
+#: src/loadkeys.c:188
 msgid "clear kernel compose table."
 msgstr "очистити таблицю композицій ядра."
 
-#: src/loadkeys.c:137
+#: src/loadkeys.c:189
 msgid "load default."
 msgstr "завантажити типове."
 
-#: src/loadkeys.c:138
+#: src/loadkeys.c:190
 msgid "output a 'defkeymap.c' to stdout."
 msgstr "вивести «defkeymap.c» до stdout."
 
-#: src/loadkeys.c:139
+#: src/loadkeys.c:191
 msgid "search and parse keymap without action."
 msgstr "шукати і обробляти схему клавіш без дій."
 
-#: src/loadkeys.c:140
+#: src/loadkeys.c:192
 msgid "clear kernel string table."
 msgstr "очистити таблицю рядків ядра."
 
-#: src/loadkeys.c:141
+#: src/loadkeys.c:193
 msgid "force conversion to Unicode."
 msgstr "примусове перетворення до Unicode."
 
-#: src/loadkeys.c:143
+#: src/loadkeys.c:195
 msgid "output a text keymap to stdout."
 msgstr "вивести текстову схему клавіш до stdout."
 
-#: src/loadkeys.c:166
+#: src/loadkeys.c:220
 msgid "Unable to create kbdfile context"
 msgstr "Не вдалося створити контекст kbdfile"
 
-#: src/loadkeys.c:246
+#: src/loadkeys.c:306
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "Параметри %s і %s не можна використовувати одночасно."
 
-#: src/loadkeys.c:263
+#: src/loadkeys.c:323
 msgid ""
 "Warning: loading non-Unicode keymap on Unicode console\n"
 "    (perhaps you want to do `kbd_mode -a'?)"
@@ -1290,7 +1348,7 @@ msgstr ""
 "Попередження: завантаження не-Unicode-розкладки до консолі Unicode\n"
 "    (можливо, вам варто виконати «kbd_mode -a»?)"
 
-#: src/loadkeys.c:274
+#: src/loadkeys.c:334
 msgid ""
 "Warning: loading Unicode keymap on non-Unicode console\n"
 "    (perhaps you want to do `kbd_mode -u'?)"
@@ -1298,7 +1356,12 @@ msgstr ""
 "Попередження: завантаження Unicode-розкладки до не-Unicode-консолі\n"
 "    (можливо, вам варто виконати «kbd_mode -u»?)"
 
-#: src/loadkeys.c:289 src/loadkeys.c:319 src/loadkeys.c:333
+#: src/loadkeys.c:349
+#, fuzzy
+msgid "Unable to check console keymap features"
+msgstr "Не вдалося прочитати режим консолі"
+
+#: src/loadkeys.c:359 src/loadkeys.c:389 src/loadkeys.c:403
 #, c-format
 msgid "Unable to create kbdfile instance: %m"
 msgstr "Не вдалося створити екземпляр kbdfile: %m"
@@ -2089,57 +2152,82 @@ msgstr "невідомий користувач"
 msgid "stdin is not a tty"
 msgstr "стандартне джерело даних не є пристроєм tty"
 
-#: src/vlock/vt.c:147
+#: src/vlock/vt.c:148
 #, c-format
 msgid "This tty (%s) is not a virtual console.\n"
 msgstr "Цей пристрій tty (%s) не є віртуальною консоллю.\n"
 
-#: src/vlock/vt.c:154
+#: src/vlock/vt.c:155 src/vlock/vt.c:179 src/vlock/vt.c:186 src/vlock/vt.c:225
 #, c-format
 msgid "The entire console display cannot be locked.\n"
 msgstr "Показ даних у консолі не може бути повністю заблоковано.\n"
 
-#: src/xkbsupport.c:316
+#: src/xkbsupport.c:333
 #, c-format
 msgid "unable to convert unnamed non-Unicode xkb symbol `%s'"
 msgstr "не вдалося перетворити символ xkb без назви поза Unicode «%s»"
 
-#: src/xkbsupport.c:328
+#: src/xkbsupport.c:345
 #, c-format
 msgid "unable to convert unnamed unicode xkb symbol `%s'"
 msgstr "не вдалося перетворити символ xkb без назви Unicode «%s»"
 
-#: src/xkbsupport.c:481 src/xkbsupport.c:517
+#: src/xkbsupport.c:549 src/xkbsupport.c:611
 msgid "failed to get name of keysym"
 msgstr "не вдалося отримати назву символу клавіші"
 
-#: src/xkbsupport.c:535
+#: src/xkbsupport.c:629
 #, c-format
 msgid "keycode %u layout %u level %u has %d symbols; using the first one"
 msgstr ""
 "для коду клавіші %u, розкладка %u, рівень %u існує %d символів; "
 "використовуємо перших з них"
 
-#: src/xkbsupport.c:701
+#: src/xkbsupport.c:908
+#, c-format
+msgid ""
+"unable to convert XKB layouts: kernel keymap table limit (%d) exceeded by "
+"combining LevelFive with momentary and multi-group selection"
+msgstr ""
+
+#: src/xkbsupport.c:1058
 #, c-format
 msgid "unable to convert XKB layouts: unsupported layout count %u"
 msgstr ""
 "не вдалося перетворити розкладки XKB: непідтримувана кількість розкладок %u"
 
-#: src/xkbsupport.c:1325
-#, c-format
-msgid "kernel can handle only %d compose definitions, but xkb needs %zu"
+#: src/xkbsupport.c:1763
+#, fuzzy, c-format
+msgid ""
+"kernel supports at most %d compose definitions, but xkb defines %zu; keeping "
+"the %d highest-priority rules"
 msgstr ""
 "у ядрі передбачено підтримку лише %d визначень композицій, а xkb потрібно %zu"
 
-#: src/xkbsupport.c:1363
+#: src/xkbsupport.c:1949
+msgid ""
+"unsupported xkb option `grp:shifts_toggle': switching groups with both Shift "
+"keys can leave Shift stuck on the Linux console"
+msgstr ""
+
+#: src/xkbsupport.c:1964
+#, fuzzy, c-format
+msgid "unrecognized xkb model `%s'"
+msgstr "Невідомий аргумент: %s"
+
+#: src/xkbsupport.c:1969
+#, fuzzy, c-format
+msgid "unrecognized xkb layout `%s'"
+msgstr "Невідомий аргумент: %s"
+
+#: src/xkbsupport.c:1987
 #, c-format
 msgid "too many layouts specified. At the moment, you can use no more than %d"
 msgstr ""
 "вказано надто багато розкладок. У цій версії ви можете використовувати не "
 "більше %d"
 
-#: src/xkbsupport.c:1372
+#: src/xkbsupport.c:1996
 #, c-format
 msgid ""
 "xkb compose table for locale `%s' was not found; continuing without compose "

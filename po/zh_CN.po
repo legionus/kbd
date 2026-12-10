@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kbd 2.5-rc2\n"
 "Report-Msgid-Bugs-To: Alexey Gladkov <gladkov.alexey@gmail.com>\n"
-"POT-Creation-Date: 2026-05-25 09:14+0200\n"
+"POT-Creation-Date: 2026-12-09 18:51+0100\n"
 "PO-Revision-Date: 2022-06-30 11:35-0400\n"
 "Last-Translator: Boyuan Yang <073plan@gmail.com>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
@@ -29,7 +29,7 @@ msgstr "用法：%s [选项...] N\n"
 
 #: src/chvt.c:55 src/clrunimap.c:44 src/deallocvt.c:49 src/dumpkeys.c:98
 #: src/fgconsole.c:46 src/getunimap.c:64 src/kbd_mode.c:94 src/kbdinfo.c:65
-#: src/loadkeys.c:133 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
+#: src/loadkeys.c:185 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
 #: src/setkeycodes.c:86 src/setlogcons.c:56 src/setmetamode.c:90
 #: src/setpalette.c:40 src/setvtrgb.c:157 src/showconsolefont.c:133
 msgid "the console device to be used."
@@ -37,7 +37,7 @@ msgstr "要使用的控制台设备。"
 
 #: src/chvt.c:56 src/clrunimap.c:46 src/deallocvt.c:50 src/dumpkeys.c:101
 #: src/fgconsole.c:49 src/getkeycodes.c:47 src/getunimap.c:66 src/kbd_mode.c:96
-#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:146 src/loadunimap.c:58
+#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:198 src/loadunimap.c:58
 #: src/mapscrn.c:57 src/openvt.c:318 src/outpsfheader.c:40 src/screendump.c:64
 #: src/setfont.c:190 src/setkeycodes.c:88 src/setleds.c:217 src/setlogcons.c:58
 #: src/setmetamode.c:92 src/setpalette.c:42 src/setvtrgb.c:159
@@ -47,7 +47,7 @@ msgstr "打印本使用方式信息。"
 
 #: src/chvt.c:57 src/clrunimap.c:45 src/deallocvt.c:51 src/dumpkeys.c:100
 #: src/fgconsole.c:48 src/getkeycodes.c:48 src/getunimap.c:65 src/kbd_mode.c:95
-#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:145 src/loadunimap.c:57
+#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:197 src/loadunimap.c:57
 #: src/mapscrn.c:56 src/openvt.c:317 src/outpsfheader.c:39 src/screendump.c:63
 #: src/setfont.c:189 src/setkeycodes.c:87 src/setleds.c:215 src/setlogcons.c:57
 #: src/setmetamode.c:91 src/setpalette.c:41 src/setvtrgb.c:158
@@ -62,7 +62,7 @@ msgstr "参数不足。"
 #: src/chvt.c:88 src/clrunimap.c:72 src/deallocvt.c:80 src/dumpkeys.c:170
 #: src/fgconsole.c:74 src/getkeycodes.c:67 src/getunimap.c:94
 #: src/kbd_mode.c:153 src/kbdinfo.c:100 src/libcommon/getfd.c:88
-#: src/loadkeys.c:252 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
+#: src/loadkeys.c:312 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
 #: src/resizecons.c:168 src/setfont.c:321 src/setkeycodes.c:117
 #: src/setlogcons.c:96 src/setmetamode.c:116 src/setpalette.c:80
 #: src/setvesablank.c:31 src/setvtrgb.c:202 src/showconsolefont.c:173
@@ -176,18 +176,18 @@ msgstr ""
 "\t\t\t    解释来自指定字符集的\n"
 "\t\t\t    字符动作代码\n"
 
-#: src/dumpkeys.c:99 src/loadkeys.c:144 src/mapscrn.c:55 src/openvt.c:316
+#: src/dumpkeys.c:99 src/loadkeys.c:196 src/mapscrn.c:55 src/openvt.c:316
 #: src/setfont.c:188 src/setleds.c:216 src/showconsolefont.c:135
 msgid "be more verbose."
 msgstr "输出更详细信息。"
 
-#: src/dumpkeys.c:145 src/libkeymap/parser.y:202
+#: src/dumpkeys.c:145 src/libkeymap/parser.y:242
 #, c-format
 msgid "unknown charset %s - ignoring charset request\n"
 msgstr "未知的字符集 %s - 忽略字符集请求\n"
 
 #: src/dumpkeys.c:174 src/kbd_mode.c:158 src/kbd_mode.c:167 src/kbdinfo.c:117
-#: src/loadkeys.c:256 src/showconsolefont.c:176 src/showkey.c:33
+#: src/loadkeys.c:316 src/showconsolefont.c:176 src/showkey.c:33
 #, fuzzy
 msgid "Unable to read keyboard mode"
 msgstr "kbd_mode: 读取键盘模式出错\n"
@@ -328,11 +328,11 @@ msgstr ""
 #: src/kbdinfo.c:29
 #, c-format
 msgid ""
-"The utility allows to read and check various parameters\n"
+"The utility allows reading and checking various parameters\n"
 "of the keyboard and virtual console.\n"
 msgstr ""
 
-#: src/kbdinfo.c:104 src/loadkeys.c:258
+#: src/kbdinfo.c:104 src/loadkeys.c:318
 msgid "Unable to read console mode"
 msgstr "无法读取控制台模式"
 
@@ -393,7 +393,7 @@ msgstr ""
 msgid "do not set new values, but only display the current ones."
 msgstr ""
 
-#: src/kbdrate.c:352 src/loadkeys.c:142
+#: src/kbdrate.c:352 src/loadkeys.c:194
 msgid "suppress all normal output."
 msgstr "禁止所有通常输出。"
 
@@ -462,56 +462,56 @@ msgstr ""
 msgid "%s: unable to decompress stream: %s"
 msgstr "无法解析数字：%s"
 
-#: src/libkeymap/analyze.l:41
+#: src/libkeymap/analyze.l:42
 msgid "includes are nested too deeply"
 msgstr "包含文件嵌套太深"
 
-#: src/libkeymap/analyze.l:148 src/libkeymap/analyze.l:224
-#: src/libkeymap/analyze.l:265 src/libkeymap/analyze.l:401
+#: src/libkeymap/analyze.l:149 src/libkeymap/analyze.l:225
+#: src/libkeymap/analyze.l:266 src/libkeymap/analyze.l:431
 #: src/libkeymap/common.c:164 src/libkeymap/diacr.c:48 src/libkeymap/diacr.c:59
 #: src/libkeymap/diacr.c:73 src/libkeymap/diacr.c:84 src/libkeymap/func.c:46
 #: src/libkeymap/func.c:52 src/libkeymap/kmap.c:60 src/libkeymap/kmap.c:68
-#: src/libkeymap/loadkeys.c:160 src/libkeymap/parser.y:315
-#: src/libkeymap/parser.y:402 src/screendump.c:120 src/screendump.c:123
-#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:566
-#: src/xkbsupport.c:573 src/xkbsupport.c:910
+#: src/libkeymap/loadkeys.c:161 src/libkeymap/parser.y:376
+#: src/libkeymap/parser.y:480 src/screendump.c:120 src/screendump.c:123
+#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:660
+#: src/xkbsupport.c:667 src/xkbsupport.c:1258
 msgid "out of memory"
 msgstr "内存不足"
 
-#: src/libkeymap/analyze.l:261
+#: src/libkeymap/analyze.l:262
 #, c-format
 msgid "switching to %s"
 msgstr "切换到 %s"
 
-#: src/libkeymap/analyze.l:272
+#: src/libkeymap/analyze.l:273
 #, c-format
 msgid "cannot open include file %s"
 msgstr "无法打开包含文件 %s"
 
-#: src/libkeymap/analyze.l:292
+#: src/libkeymap/analyze.l:314
 #, c-format
 msgid "unable to parse number: %s"
 msgstr "无法解析数字：%s"
 
-#: src/libkeymap/analyze.l:297
+#: src/libkeymap/analyze.l:319
 #, c-format
 msgid "value must be a positive number: %s"
 msgstr "值必须为一个正数：%s"
 
-#: src/libkeymap/analyze.l:302
+#: src/libkeymap/analyze.l:324
 #, fuzzy, c-format
 msgid "value must be less than %lld: %s"
 msgstr "值不能小于 %d：%s"
 
-#: src/libkeymap/analyze.l:336
+#: src/libkeymap/analyze.l:358
 msgid "string too long"
 msgstr "字符串太长"
 
-#: src/libkeymap/analyze.l:418
+#: src/libkeymap/analyze.l:451
 msgid "expected filename between quotes"
 msgstr ""
 
-#: src/libkeymap/analyze.l:457
+#: src/libkeymap/analyze.l:490
 #, c-format
 msgid "unicode keysym out of range: %s"
 msgstr ""
@@ -523,24 +523,24 @@ msgstr "无法初始化数组: %s"
 
 #: src/libkeymap/diacr.c:30 src/libkeymap/diacr.c:98
 #, c-format
-msgid "Index %d in the accent table does not exist"
+msgid "Index %u in the accent table does not exist"
 msgstr ""
 
 #: src/libkeymap/diacr.c:105
 msgid "Unable to remove item from the diacritical table"
 msgstr ""
 
-#: src/libkeymap/dump.c:85 src/libkeymap/loadkeys.c:30
+#: src/libkeymap/dump.c:94 src/libkeymap/loadkeys.c:31
 #, fuzzy, c-format
-msgid "can not bind key %d to value %d because it is too large"
+msgid "can not bind key %u to value %d because it is too large"
 msgstr "将键 %d 绑定到值 %d 失败"
 
-#: src/libkeymap/dump.c:97 src/libkfont/mapscrn.c:253
+#: src/libkeymap/dump.c:106 src/libkfont/mapscrn.c:253
 #: src/libkfont/mapscrn.c:258
 msgid "Error writing map to file"
 msgstr "将映射写入文件失败"
 
-#: src/libkeymap/dump.c:546
+#: src/libkeymap/dump.c:558
 #, c-format
 msgid "impossible: not meta?\n"
 msgstr "不可能:不是 meta 键?\n"
@@ -585,13 +585,13 @@ msgid "KDGKBDIACR(UC): %s: Unable to get accent table"
 msgstr "KDGKBDIACR(UC): %s: 无法获取重音字符表"
 
 #: src/libkeymap/kmap.c:82 src/libkeymap/kmap.c:100
-#, c-format
-msgid "unable to get keymap %d"
+#, fuzzy, c-format
+msgid "unable to get keymap %u"
 msgstr "无法获取键映射 %d"
 
 #: src/libkeymap/kmap.c:108
-#, c-format
-msgid "unable to unset key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to unset key %u for table %u"
 msgstr "将键 %d 取消绑定到表 %d 失败"
 
 #: src/libkeymap/kmap.c:124
@@ -601,101 +601,101 @@ msgstr "调用 lk_add_key 时使用了错误的键码 %d"
 
 #: src/libkeymap/kmap.c:131
 #, fuzzy, c-format
-msgid "adding map %d for key %d violates explicit keymaps line"
+msgid "adding map %u for key %u violates explicit keymaps line"
 msgstr "添加映射 %d 违反了显式键映射行"
 
 #: src/libkeymap/kmap.c:147
-#, c-format
-msgid "unable to set key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to set key %u for table %u"
 msgstr "将键 %d 绑定到表 %d 失败"
 
-#: src/libkeymap/kmap.c:238
+#: src/libkeymap/kmap.c:239
 msgid "impossible error in lk_add_constants"
 msgstr "lk_add_constants 中发生不可能的错误"
 
-#: src/libkeymap/ksyms.c:178
+#: src/libkeymap/ksyms.c:179
 #, c-format
 msgid "unable to get symbol by wrong type: %d"
 msgstr "无法以错误的类型获取符号: %d"
 
-#: src/libkeymap/ksyms.c:192
+#: src/libkeymap/ksyms.c:193
 #, c-format
 msgid "unable to get symbol of %d type by wrong index: %d"
 msgstr "无法以错误的索引获取 %d 类型的符号: %d"
 
-#: src/libkeymap/ksyms.c:392
+#: src/libkeymap/ksyms.c:393
 #, c-format
 msgid "assuming %s %s"
 msgstr "假定 %s %s"
 
-#: src/libkeymap/ksyms.c:399
+#: src/libkeymap/ksyms.c:400
 #, c-format
 msgid "unknown keysym '%s'"
 msgstr "未知的 keysym '%s'"
 
-#: src/libkeymap/loadkeys.c:43
-#, c-format
-msgid "Keymap %d: Permission denied"
+#: src/libkeymap/loadkeys.c:44
+#, fuzzy, c-format
+msgid "Keymap %u: Permission denied"
 msgstr "键映射 %d: 权限不足"
 
-#: src/libkeymap/loadkeys.c:59
-#, c-format
-msgid "keycode %d, table %d = %d%s"
+#: src/libkeymap/loadkeys.c:60
+#, fuzzy, c-format
+msgid "keycode %u, table %u = %d%s"
 msgstr "键码 %d, 表 %d = %d%s"
 
-#: src/libkeymap/loadkeys.c:60
+#: src/libkeymap/loadkeys.c:61
 msgid "    FAILED"
 msgstr "    失败"
 
-#: src/libkeymap/loadkeys.c:63
-#, c-format
-msgid "failed to bind key %d to value %d"
+#: src/libkeymap/loadkeys.c:64
+#, fuzzy, c-format
+msgid "failed to bind key %u to value %d"
 msgstr "将键 %d 绑定到值 %d 失败"
 
-#: src/libkeymap/loadkeys.c:79
-#, c-format
-msgid "deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:80
+#, fuzzy, c-format
+msgid "deallocate keymap %u"
 msgstr "回收键映射 %d"
 
-#: src/libkeymap/loadkeys.c:85
-#, c-format
-msgid "KDSKBENT: %s: could not deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:86
+#, fuzzy, c-format
+msgid "KDSKBENT: %s: could not deallocate keymap %u"
 msgstr "KDSKBENT: %s: 无法回收键映射 %d"
 
-#: src/libkeymap/loadkeys.c:102
+#: src/libkeymap/loadkeys.c:103
 #, c-format
 msgid "KDSKBENT: %s: cannot deallocate or clear keymap"
 msgstr "KDSKBENT: %s: 无法回收或清除键映射"
 
-#: src/libkeymap/loadkeys.c:118
+#: src/libkeymap/loadkeys.c:119
 #, c-format
 msgid "KDSKBMODE: %s: could not switch to Unicode mode"
 msgstr "KDSKBMODE: %s: 不能切换到 Unicode 模式"
 
-#: src/libkeymap/loadkeys.c:144
+#: src/libkeymap/loadkeys.c:145
 #, fuzzy, c-format
 msgid "KDSKBMODE: %sr could not return to original keyboard mode"
 msgstr "KDSKBMODE: %s: 无法回到原来的键盘模式"
 
-#: src/libkeymap/loadkeys.c:205
+#: src/libkeymap/loadkeys.c:206
 #, c-format
 msgid "failed to bind string '%s' to function %s"
 msgstr "将字符串 '%s' 绑定到函数 %s 失败"
 
-#: src/libkeymap/loadkeys.c:215
+#: src/libkeymap/loadkeys.c:216
 #, c-format
 msgid "failed to clear string %s"
 msgstr "清除字符串 %s 失败"
 
-#: src/libkeymap/loadkeys.c:233
+#: src/libkeymap/loadkeys.c:234
 msgid "too many compose definitions"
 msgstr "太多组合定义"
 
-#: src/libkeymap/loadkeys.c:273
+#: src/libkeymap/loadkeys.c:274
 msgid "unable to load compose definitions because some of them are too large"
 msgstr ""
 
-#: src/libkeymap/loadkeys.c:302
+#: src/libkeymap/loadkeys.c:303
 #, c-format
 msgid ""
 "\n"
@@ -707,38 +707,59 @@ msgstr[0] ""
 "\n"
 "更改了 %d 个键"
 
-#: src/libkeymap/loadkeys.c:303
+#: src/libkeymap/loadkeys.c:304
 #, c-format
 msgid "Changed %d string"
 msgid_plural "Changed %d strings"
 msgstr[0] "已修改 %d 个字符串"
 
-#: src/libkeymap/loadkeys.c:311
+#: src/libkeymap/loadkeys.c:312
 #, c-format
 msgid "Loaded %d compose definition"
 msgid_plural "Loaded %d compose definitions"
 msgstr[0] "加载了 %d 个组合定义"
 
-#: src/libkeymap/loadkeys.c:316
+#: src/libkeymap/loadkeys.c:317
 msgid "(No change in compose definitions)"
 msgstr "(组合定义没有改变)"
 
-#: src/libkeymap/parser.y:170
+#: src/libkeymap/parser.y:173
 #, fuzzy, c-format
 msgid "loadkeys: don't know how to compose for %s"
 msgstr "loadkeys: 不知道如何为 %s 进行组合\n"
 
-#: src/libkeymap/parser.y:265
+#: src/libkeymap/parser.y:192
+#, fuzzy, c-format
+msgid "unknown keymap feature %s"
+msgstr "未知的 keysym '%s'"
+
+#: src/libkeymap/parser.y:292
+#, c-format
+msgid "keymap range %d-%d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:304
+#, c-format
+msgid "keymap number %d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:317
 #, c-format
 msgid "'%s' is not a function key symbol"
 msgstr "'%s' 不是一个功能键标志"
 
-#: src/libkeymap/parser.y:353
+#: src/libkeymap/parser.y:363 src/libkeymap/parser.y:431
+#: src/libkeymap/parser.y:443
+#, c-format
+msgid "keycode %d out of range [0, %d], ignoring"
+msgstr ""
+
+#: src/libkeymap/parser.y:414 src/libkeymap/parser.y:475
 #, fuzzy, c-format
-msgid "too many (%ld) entries on one line"
+msgid "too many (%zu) entries on one line"
 msgstr "一行上存在太多的 ( %d 个) 条目"
 
-#: src/libkeymap/parser.y:422
+#: src/libkeymap/parser.y:500
 #, c-format
 msgid "Loading %s"
 msgstr "正在加载 %s"
@@ -835,17 +856,17 @@ msgstr ""
 "看来这个内核比 1.1.92 旧。\n"
 "未加载任何 Unicode 映射表。\n"
 
-#: src/libkfont/loadunimap.c:166
+#: src/libkfont/loadunimap.c:170
 #, fuzzy, c-format
 msgid "%s: Glyph number (0x%x) larger than font length"
 msgstr "%s: 符号编号 (0x%x) 大于字体长度\n"
 
-#: src/libkfont/loadunimap.c:172
+#: src/libkfont/loadunimap.c:176
 #, c-format
 msgid "%s: Bad end of range (0x%x)\n"
 msgstr "%s: 错误的范围结束值 (0x%x)\n"
 
-#: src/libkfont/loadunimap.c:211
+#: src/libkfont/loadunimap.c:215
 #, fuzzy, c-format
 msgid ""
 "%s: Unicode range U+%x-U+%x not of the same length as font position range "
@@ -853,22 +874,22 @@ msgid ""
 msgstr ""
 "%s: Unicode 范围 U+%x-U+%x 的长度和字体位置范围 0x%x-0x%x 的长度不一致\n"
 
-#: src/libkfont/loadunimap.c:236
+#: src/libkfont/loadunimap.c:240
 #, c-format
 msgid "%s: trailing junk (%s) ignored"
 msgstr "%s: 尾部无用信息 (%s) 被忽略"
 
-#: src/libkfont/loadunimap.c:265
+#: src/libkfont/loadunimap.c:269
 #, fuzzy, c-format
 msgid "Loading unicode map from file %s"
 msgstr "正在从文件 %s 加载 unicode 映射\n"
 
-#: src/libkfont/loadunimap.c:271
+#: src/libkfont/loadunimap.c:275
 #, c-format
 msgid "%s: Warning: line too long"
 msgstr "%s: 警告: 行太长"
 
-#: src/libkfont/loadunimap.c:279
+#: src/libkfont/loadunimap.c:283
 #, fuzzy
 msgid ""
 "not loading empty unimap\n"
@@ -877,32 +898,32 @@ msgstr ""
 "%s: 无法加载空的 unimap\n"
 "(如果你坚持: 使用选项 -f 来覆盖)\n"
 
-#: src/libkfont/loadunimap.c:301
+#: src/libkfont/loadunimap.c:305
 #, fuzzy, c-format
 msgid "# %d entry"
 msgid_plural "# %d entries"
 msgstr[0] "个条目"
 
-#: src/libkfont/loadunimap.c:316 src/libkfont/mapscrn.c:100
-#: src/libkfont/mapscrn.c:230 src/loadkeys.c:341 src/openvt.c:461
+#: src/libkfont/loadunimap.c:320 src/libkfont/mapscrn.c:100
+#: src/libkfont/mapscrn.c:230 src/loadkeys.c:411 src/openvt.c:461
 #: src/psfxtable.c:120 src/psfxtable.c:127 src/psfxtable.c:136
 #: src/psfxtable.c:143
 #, c-format
 msgid "Unable to open file: %s: %m"
 msgstr "无法打开文件：%s: %m"
 
-#: src/libkfont/loadunimap.c:328
+#: src/libkfont/loadunimap.c:332
 #, fuzzy, c-format
 msgid "Saved unicode map on `%s'"
 msgstr "Unicode 映射已保存到文件 '%s'\n"
 
-#: src/libkfont/loadunimap.c:377
+#: src/libkfont/loadunimap.c:381
 #, fuzzy
 msgid "Appended Unicode map"
 msgstr "Unicode 映射已附加\n"
 
 #: src/libkfont/mapscrn.c:94 src/libkfont/setfont.c:312
-#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:293
+#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:363
 #, c-format
 msgid "Unable to find file: %s"
 msgstr "无法找到文件：%s"
@@ -941,100 +962,124 @@ msgstr "无法读取控制台映射"
 msgid "Saved screen map in `%s'"
 msgstr "屏幕映射已保存到 '%s'\n"
 
-#: src/libkfont/psffontop.c:46
+#: src/libkfont/psffontop.c:48
 msgid "short ucs2 unicode table"
 msgstr "短 ucs2 unicode 表"
 
-#: src/libkfont/psffontop.c:67
+#: src/libkfont/psffontop.c:69
 msgid "short utf8 unicode table"
 msgstr "短 utf8 unicode 表"
 
-#: src/libkfont/psffontop.c:70
+#: src/libkfont/psffontop.c:72
 msgid "bad utf8"
 msgstr "错误的 utf8"
 
-#: src/libkfont/psffontop.c:73
+#: src/libkfont/psffontop.c:75
 msgid "unknown utf8 error"
 msgstr "未知的 utf8 错误"
 
-#: src/libkfont/psffontop.c:98
+#: src/libkfont/psffontop.c:100
 msgid "short unicode table"
 msgstr "短 unicode 表"
 
-#: src/libkfont/psffontop.c:173
+#: src/libkfont/psffontop.c:175
 msgid "Error reading input font"
 msgstr "读取输入字体出错"
 
-#: src/libkfont/psffontop.c:179
+#: src/libkfont/psffontop.c:181
 msgid "Font is too big"
 msgstr "字体过大"
 
-#: src/libkfont/psffontop.c:221
+#: src/libkfont/psffontop.c:223
 msgid "Bad call of readpsffont"
 msgstr "对 readpsffont 的错误调用"
 
-#: src/libkfont/psffontop.c:237
+#: src/libkfont/psffontop.c:239
 #, c-format
 msgid "Unsupported psf file mode (%d)"
 msgstr "不支持的 psf 文件模式（%d）"
 
-#: src/libkfont/psffontop.c:254
+#: src/libkfont/psffontop.c:256
 #, c-format
 msgid "Unsupported psf version (%d)"
 msgstr "不支持的 psf 版本（%d）"
 
-#: src/libkfont/psffontop.c:270
+#: src/libkfont/psffontop.c:272
 msgid "zero input font length?"
 msgstr "输入字体的长度为零？"
 
-#: src/libkfont/psffontop.c:274
+#: src/libkfont/psffontop.c:276
 msgid "zero input character size?"
 msgstr "输入字符的大小为零？"
 
-#: src/libkfont/psffontop.c:287
-#, c-format
-msgid "Input file: bad input length (%d)"
+#: src/libkfont/psffontop.c:280
+#, fuzzy, c-format
+msgid "font bitmap exceeds input length (%u)"
 msgstr "输入文件：错误的输入长度（%d）"
 
+#: src/libkfont/psffontop.c:288
+#, c-format
+msgid "character size %u is invalid for width %u"
+msgstr ""
+
+#: src/libkfont/psffontop.c:296
+#, c-format
+msgid "character size %u does not match %ux%u font"
+msgstr ""
+
+#: src/libkfont/psffontop.c:305
+msgid "unexpected data after font bitmap"
+msgstr ""
+
 #: src/libkfont/psffontop.c:327
+#, c-format
+msgid "font position range %u+%u overflows"
+msgstr ""
+
+#: src/libkfont/psffontop.c:333
+#, c-format
+msgid "Unicode table is too large (%zu entries)"
+msgstr ""
+
+#: src/libkfont/psffontop.c:358
 msgid "Input file: trailing garbage"
 msgstr "输入文件：尾部无用信息"
 
-#: src/libkfont/psffontop.c:364
+#: src/libkfont/psffontop.c:395
 #, c-format
 msgid "illegal unicode %d"
 msgstr "非法的 unicode %d"
 
-#: src/libkfont/psffontop.c:468
+#: src/libkfont/psffontop.c:499
 msgid "Cannot write font file header"
 msgstr "无法写入字体文件头部"
 
-#: src/libkfont/psffontop.c:501
+#: src/libkfont/psffontop.c:532
 msgid "Cannot write font file"
 msgstr "无法写入字体文件"
 
-#: src/libkfont/psfxtable.c:98
+#: src/libkfont/psfxtable.c:100
 #, fuzzy
 msgid "Warning: line too long"
 msgstr "%s: 警告: 行太长"
 
-#: src/libkfont/psfxtable.c:125
+#: src/libkfont/psfxtable.c:127
 #, fuzzy, c-format
 msgid "Glyph number (0x%x) past end of font"
 msgstr "%s: 符号编号 (0x%lx) 超过了字体的结尾\n"
 
-#: src/libkfont/psfxtable.c:129
+#: src/libkfont/psfxtable.c:131
 #, fuzzy, c-format
 msgid "Bad end of range (0x%x)"
 msgstr "%s: 错误的范围结束值 (0x%x)\n"
 
-#: src/libkfont/psfxtable.c:155
+#: src/libkfont/psfxtable.c:157
 #, fuzzy
 msgid ""
 "Corresponding to a range of font positions, there should be a Unicode range"
 msgstr "%s: 对应于一个字体位置的范围，应该存在一个 Unicode 范围\n"
 
-#: src/libkfont/psfxtable.c:167
+#: src/libkfont/psfxtable.c:169
 #, fuzzy, c-format
 msgid ""
 "Unicode range U+%x-U+%x not of the same length as font position range "
@@ -1042,7 +1087,7 @@ msgid ""
 msgstr ""
 "%s: Unicode 范围 U+%x-U+%x 的长度和字体位置范围 0x%x-0x%x 的长度不一致\n"
 
-#: src/libkfont/psfxtable.c:201
+#: src/libkfont/psfxtable.c:203
 #, fuzzy, c-format
 msgid "trailing junk (%s) ignored"
 msgstr "%s: 尾部无用信息 (%s) 被忽略"
@@ -1187,72 +1232,85 @@ msgstr "用法：%s [选项...] [映射文件...]\n"
 msgid "Default keymap: %s\n"
 msgstr "默认键映射：%s\n"
 
-#: src/loadkeys.c:127
+#: src/loadkeys.c:83
+#, fuzzy, c-format
+msgid "Unknown keymap feature: '%s'"
+msgstr "未知的 keysym '%s'"
+
+#: src/loadkeys.c:177
 msgid "Specifies model used to choose component names."
 msgstr ""
 
-#: src/loadkeys.c:128
+#: src/loadkeys.c:178
 msgid "Specifies layout used to choose component names."
 msgstr ""
 
-#: src/loadkeys.c:129
+#: src/loadkeys.c:179
 msgid "Specifies layout variant used to choose component names."
 msgstr ""
 
-#: src/loadkeys.c:130
+#: src/loadkeys.c:180
 msgid "Adds an option used to choose component names."
 msgstr ""
 
-#: src/loadkeys.c:131
+#: src/loadkeys.c:181
 msgid "Use LOCALE to search an appropriate compose file."
 msgstr ""
 
-#: src/loadkeys.c:134
+#: src/loadkeys.c:183
+msgid "enable keymap feature (or 'auto' to probe)."
+msgstr ""
+
+#: src/loadkeys.c:184
+msgid "disable keymap feature."
+msgstr ""
+
+#: src/loadkeys.c:186
 msgid "force conversion to ASCII."
 msgstr "强制转换到 ASCII。"
 
-#: src/loadkeys.c:135
+#: src/loadkeys.c:187
 msgid "output a binary keymap to stdout."
 msgstr ""
 
-#: src/loadkeys.c:136
+#: src/loadkeys.c:188
 msgid "clear kernel compose table."
 msgstr ""
 
-#: src/loadkeys.c:137
+#: src/loadkeys.c:189
 msgid "load default."
 msgstr "加载默认。"
 
-#: src/loadkeys.c:138
+#: src/loadkeys.c:190
 msgid "output a 'defkeymap.c' to stdout."
 msgstr ""
 
-#: src/loadkeys.c:139
+#: src/loadkeys.c:191
 msgid "search and parse keymap without action."
 msgstr ""
 
-#: src/loadkeys.c:140
+#: src/loadkeys.c:192
 msgid "clear kernel string table."
 msgstr ""
 
-#: src/loadkeys.c:141
+#: src/loadkeys.c:193
 msgid "force conversion to Unicode."
 msgstr ""
 
-#: src/loadkeys.c:143
+#: src/loadkeys.c:195
 msgid "output a text keymap to stdout."
 msgstr ""
 
-#: src/loadkeys.c:166
+#: src/loadkeys.c:220
 msgid "Unable to create kbdfile context"
 msgstr ""
 
-#: src/loadkeys.c:246
+#: src/loadkeys.c:306
 #, fuzzy, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "%s: 选项 --unicode 和 --ascii 互斥\n"
 
-#: src/loadkeys.c:263
+#: src/loadkeys.c:323
 #, fuzzy
 msgid ""
 "Warning: loading non-Unicode keymap on Unicode console\n"
@@ -1261,7 +1319,7 @@ msgstr ""
 "%s: 警告：正在 Unicode 终端上加载非 Unicode 键映射\n"
 "    (或许你想 `kbd_mode -u'？)\n"
 
-#: src/loadkeys.c:274
+#: src/loadkeys.c:334
 #, fuzzy
 msgid ""
 "Warning: loading Unicode keymap on non-Unicode console\n"
@@ -1270,7 +1328,12 @@ msgstr ""
 "%s: 警告：正在非 Unicode 终端上加载 Unicode 键映射\n"
 "    (或许你想 `kbd_mode -u'？)\n"
 
-#: src/loadkeys.c:289 src/loadkeys.c:319 src/loadkeys.c:333
+#: src/loadkeys.c:349
+#, fuzzy
+msgid "Unable to check console keymap features"
+msgstr "无法读取控制台模式"
+
+#: src/loadkeys.c:359 src/loadkeys.c:389 src/loadkeys.c:403
 #, c-format
 msgid "Unable to create kbdfile instance: %m"
 msgstr "无法创建 kbdfile 实例：%m"
@@ -2007,51 +2070,76 @@ msgstr "无法识别的用户"
 msgid "stdin is not a tty"
 msgstr "stdin 不是 tty"
 
-#: src/vlock/vt.c:147
+#: src/vlock/vt.c:148
 #, c-format
 msgid "This tty (%s) is not a virtual console.\n"
 msgstr "这个 tty (%s) 不是一个虚拟控制台。\n"
 
-#: src/vlock/vt.c:154
+#: src/vlock/vt.c:155 src/vlock/vt.c:179 src/vlock/vt.c:186 src/vlock/vt.c:225
 #, c-format
 msgid "The entire console display cannot be locked.\n"
 msgstr "无法锁定整个控制台显示器。\n"
 
-#: src/xkbsupport.c:316
+#: src/xkbsupport.c:333
 #, c-format
 msgid "unable to convert unnamed non-Unicode xkb symbol `%s'"
 msgstr ""
 
-#: src/xkbsupport.c:328
+#: src/xkbsupport.c:345
 #, c-format
 msgid "unable to convert unnamed unicode xkb symbol `%s'"
 msgstr ""
 
-#: src/xkbsupport.c:481 src/xkbsupport.c:517
+#: src/xkbsupport.c:549 src/xkbsupport.c:611
 msgid "failed to get name of keysym"
 msgstr ""
 
-#: src/xkbsupport.c:535
+#: src/xkbsupport.c:629
 #, c-format
 msgid "keycode %u layout %u level %u has %d symbols; using the first one"
 msgstr ""
 
-#: src/xkbsupport.c:701
+#: src/xkbsupport.c:908
+#, c-format
+msgid ""
+"unable to convert XKB layouts: kernel keymap table limit (%d) exceeded by "
+"combining LevelFive with momentary and multi-group selection"
+msgstr ""
+
+#: src/xkbsupport.c:1058
 #, c-format
 msgid "unable to convert XKB layouts: unsupported layout count %u"
 msgstr ""
 
-#: src/xkbsupport.c:1325
+#: src/xkbsupport.c:1763
 #, c-format
-msgid "kernel can handle only %d compose definitions, but xkb needs %zu"
+msgid ""
+"kernel supports at most %d compose definitions, but xkb defines %zu; keeping "
+"the %d highest-priority rules"
 msgstr ""
 
-#: src/xkbsupport.c:1363
+#: src/xkbsupport.c:1949
+msgid ""
+"unsupported xkb option `grp:shifts_toggle': switching groups with both Shift "
+"keys can leave Shift stuck on the Linux console"
+msgstr ""
+
+#: src/xkbsupport.c:1964
+#, fuzzy, c-format
+msgid "unrecognized xkb model `%s'"
+msgstr "无法识别的参数：%s"
+
+#: src/xkbsupport.c:1969
+#, fuzzy, c-format
+msgid "unrecognized xkb layout `%s'"
+msgstr "无法识别的参数：%s"
+
+#: src/xkbsupport.c:1987
 #, c-format
 msgid "too many layouts specified. At the moment, you can use no more than %d"
 msgstr ""
 
-#: src/xkbsupport.c:1372
+#: src/xkbsupport.c:1996
 #, c-format
 msgid ""
 "xkb compose table for locale `%s' was not found; continuing without compose "

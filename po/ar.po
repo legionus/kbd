@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kbd 2.10-rc1\n"
 "Report-Msgid-Bugs-To: Alexey Gladkov <gladkov.alexey@gmail.com>\n"
-"POT-Creation-Date: 2026-05-25 09:14+0200\n"
+"POT-Creation-Date: 2026-12-09 18:51+0100\n"
 "PO-Revision-Date: 2026-05-18 08:39+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: Arabic <(nothing)>\n"
@@ -26,7 +26,7 @@ msgstr "الاستخدام: %s [خيار...] ‏N\n"
 
 #: src/chvt.c:55 src/clrunimap.c:44 src/deallocvt.c:49 src/dumpkeys.c:98
 #: src/fgconsole.c:46 src/getunimap.c:64 src/kbd_mode.c:94 src/kbdinfo.c:65
-#: src/loadkeys.c:133 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
+#: src/loadkeys.c:185 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
 #: src/setkeycodes.c:86 src/setlogcons.c:56 src/setmetamode.c:90
 #: src/setpalette.c:40 src/setvtrgb.c:157 src/showconsolefont.c:133
 msgid "the console device to be used."
@@ -34,7 +34,7 @@ msgstr "جهاز الطرفية المراد استخدامه."
 
 #: src/chvt.c:56 src/clrunimap.c:46 src/deallocvt.c:50 src/dumpkeys.c:101
 #: src/fgconsole.c:49 src/getkeycodes.c:47 src/getunimap.c:66 src/kbd_mode.c:96
-#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:146 src/loadunimap.c:58
+#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:198 src/loadunimap.c:58
 #: src/mapscrn.c:57 src/openvt.c:318 src/outpsfheader.c:40 src/screendump.c:64
 #: src/setfont.c:190 src/setkeycodes.c:88 src/setleds.c:217 src/setlogcons.c:58
 #: src/setmetamode.c:92 src/setpalette.c:42 src/setvtrgb.c:159
@@ -44,7 +44,7 @@ msgstr "اطبع رسالة الاستخدام هذه."
 
 #: src/chvt.c:57 src/clrunimap.c:45 src/deallocvt.c:51 src/dumpkeys.c:100
 #: src/fgconsole.c:48 src/getkeycodes.c:48 src/getunimap.c:65 src/kbd_mode.c:95
-#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:145 src/loadunimap.c:57
+#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:197 src/loadunimap.c:57
 #: src/mapscrn.c:56 src/openvt.c:317 src/outpsfheader.c:39 src/screendump.c:63
 #: src/setfont.c:189 src/setkeycodes.c:87 src/setleds.c:215 src/setlogcons.c:57
 #: src/setmetamode.c:91 src/setpalette.c:41 src/setvtrgb.c:158
@@ -59,7 +59,7 @@ msgstr "المعطيات غير كافية."
 #: src/chvt.c:88 src/clrunimap.c:72 src/deallocvt.c:80 src/dumpkeys.c:170
 #: src/fgconsole.c:74 src/getkeycodes.c:67 src/getunimap.c:94
 #: src/kbd_mode.c:153 src/kbdinfo.c:100 src/libcommon/getfd.c:88
-#: src/loadkeys.c:252 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
+#: src/loadkeys.c:312 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
 #: src/resizecons.c:168 src/setfont.c:321 src/setkeycodes.c:117
 #: src/setlogcons.c:96 src/setmetamode.c:116 src/setpalette.c:80
 #: src/setvesablank.c:31 src/setvtrgb.c:202 src/showconsolefont.c:173
@@ -173,18 +173,18 @@ msgid ""
 "interpret character action codes to be from the specified character set."
 msgstr "فسّر رموز إجراءات المحارف لتكون من مجموعة المحارف المحددة."
 
-#: src/dumpkeys.c:99 src/loadkeys.c:144 src/mapscrn.c:55 src/openvt.c:316
+#: src/dumpkeys.c:99 src/loadkeys.c:196 src/mapscrn.c:55 src/openvt.c:316
 #: src/setfont.c:188 src/setleds.c:216 src/showconsolefont.c:135
 msgid "be more verbose."
 msgstr "كن أكثر تفصيلا."
 
-#: src/dumpkeys.c:145 src/libkeymap/parser.y:202
+#: src/dumpkeys.c:145 src/libkeymap/parser.y:242
 #, c-format
 msgid "unknown charset %s - ignoring charset request\n"
 msgstr "مجموعة محارف غير معروفة %s - تجاهل طلب مجموعة المحارف\n"
 
 #: src/dumpkeys.c:174 src/kbd_mode.c:158 src/kbd_mode.c:167 src/kbdinfo.c:117
-#: src/loadkeys.c:256 src/showconsolefont.c:176 src/showkey.c:33
+#: src/loadkeys.c:316 src/showconsolefont.c:176 src/showkey.c:33
 msgid "Unable to read keyboard mode"
 msgstr "فشل قراءة وضع لوحة المفاتيح"
 
@@ -322,15 +322,15 @@ msgstr ""
 "   أو: %1$s [option...] gkbled  [scrolllock|numlock|capslock]\n"
 
 #: src/kbdinfo.c:29
-#, c-format
+#, fuzzy, c-format
 msgid ""
-"The utility allows to read and check various parameters\n"
+"The utility allows reading and checking various parameters\n"
 "of the keyboard and virtual console.\n"
 msgstr ""
 "تسمح هذه الأداة بقراءة وفحص معلمات متنوعة\n"
 "للوحة المفاتيح والطرفية الافتراضية.\n"
 
-#: src/kbdinfo.c:104 src/loadkeys.c:258
+#: src/kbdinfo.c:104 src/loadkeys.c:318
 msgid "Unable to read console mode"
 msgstr "تعذر قراءة وضع الطرفية"
 
@@ -391,7 +391,7 @@ msgstr ""
 msgid "do not set new values, but only display the current ones."
 msgstr "عدم ضبط قيم جديدة، بل عرض القيم الحالية فقط."
 
-#: src/kbdrate.c:352 src/loadkeys.c:142
+#: src/kbdrate.c:352 src/loadkeys.c:194
 msgid "suppress all normal output."
 msgstr "كتم جميع المخرجات العادية."
 
@@ -460,56 +460,56 @@ msgstr "فشل إعداد أداة فك ضغط دفق zstd"
 msgid "%s: unable to decompress stream: %s"
 msgstr "%s: تعذر فك ضغط الدفق: %s"
 
-#: src/libkeymap/analyze.l:41
+#: src/libkeymap/analyze.l:42
 msgid "includes are nested too deeply"
 msgstr "التضمينات متداخلة بعمق شديد"
 
-#: src/libkeymap/analyze.l:148 src/libkeymap/analyze.l:224
-#: src/libkeymap/analyze.l:265 src/libkeymap/analyze.l:401
+#: src/libkeymap/analyze.l:149 src/libkeymap/analyze.l:225
+#: src/libkeymap/analyze.l:266 src/libkeymap/analyze.l:431
 #: src/libkeymap/common.c:164 src/libkeymap/diacr.c:48 src/libkeymap/diacr.c:59
 #: src/libkeymap/diacr.c:73 src/libkeymap/diacr.c:84 src/libkeymap/func.c:46
 #: src/libkeymap/func.c:52 src/libkeymap/kmap.c:60 src/libkeymap/kmap.c:68
-#: src/libkeymap/loadkeys.c:160 src/libkeymap/parser.y:315
-#: src/libkeymap/parser.y:402 src/screendump.c:120 src/screendump.c:123
-#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:566
-#: src/xkbsupport.c:573 src/xkbsupport.c:910
+#: src/libkeymap/loadkeys.c:161 src/libkeymap/parser.y:376
+#: src/libkeymap/parser.y:480 src/screendump.c:120 src/screendump.c:123
+#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:660
+#: src/xkbsupport.c:667 src/xkbsupport.c:1258
 msgid "out of memory"
 msgstr "نفاد الذاكرة"
 
-#: src/libkeymap/analyze.l:261
+#: src/libkeymap/analyze.l:262
 #, c-format
 msgid "switching to %s"
 msgstr "التبديل إلى %s"
 
-#: src/libkeymap/analyze.l:272
+#: src/libkeymap/analyze.l:273
 #, c-format
 msgid "cannot open include file %s"
 msgstr "فشل فتح ملف التضمين %s"
 
-#: src/libkeymap/analyze.l:292
+#: src/libkeymap/analyze.l:314
 #, c-format
 msgid "unable to parse number: %s"
 msgstr "تعذر تحليل الرقم: %s"
 
-#: src/libkeymap/analyze.l:297
+#: src/libkeymap/analyze.l:319
 #, c-format
 msgid "value must be a positive number: %s"
 msgstr "يجب أن تكون القيمة رقماً موجباً: %s"
 
-#: src/libkeymap/analyze.l:302
+#: src/libkeymap/analyze.l:324
 #, c-format
 msgid "value must be less than %lld: %s"
 msgstr "يجب أن تكون القيمة أقل من %lld: %s"
 
-#: src/libkeymap/analyze.l:336
+#: src/libkeymap/analyze.l:358
 msgid "string too long"
 msgstr "النص طويل جداً"
 
-#: src/libkeymap/analyze.l:418
+#: src/libkeymap/analyze.l:451
 msgid "expected filename between quotes"
 msgstr "توقع اسم ملف بين علامتي اقتباس"
 
-#: src/libkeymap/analyze.l:457
+#: src/libkeymap/analyze.l:490
 #, c-format
 msgid "unicode keysym out of range: %s"
 msgstr "رمز يونيكود للمفتاح (keysym) خارج النطاق: %s"
@@ -520,25 +520,25 @@ msgid "unable to initialize array: %s"
 msgstr "تعذر تهيئة المصفوفة: %s"
 
 #: src/libkeymap/diacr.c:30 src/libkeymap/diacr.c:98
-#, c-format
-msgid "Index %d in the accent table does not exist"
+#, fuzzy, c-format
+msgid "Index %u in the accent table does not exist"
 msgstr "الفهرس %d في جدول النبرات غير موجود"
 
 #: src/libkeymap/diacr.c:105
 msgid "Unable to remove item from the diacritical table"
 msgstr "تعذر إزالة العنصر من جدول علامات التشكيل"
 
-#: src/libkeymap/dump.c:85 src/libkeymap/loadkeys.c:30
-#, c-format
-msgid "can not bind key %d to value %d because it is too large"
+#: src/libkeymap/dump.c:94 src/libkeymap/loadkeys.c:31
+#, fuzzy, c-format
+msgid "can not bind key %u to value %d because it is too large"
 msgstr "لا يمكن ربط المفتاح %d بالقيمة %d لأنها كبيرة جداً"
 
-#: src/libkeymap/dump.c:97 src/libkfont/mapscrn.c:253
+#: src/libkeymap/dump.c:106 src/libkfont/mapscrn.c:253
 #: src/libkfont/mapscrn.c:258
 msgid "Error writing map to file"
 msgstr "خطأ أثناء كتابة الخريطة إلى الملف"
 
-#: src/libkeymap/dump.c:546
+#: src/libkeymap/dump.c:558
 #, c-format
 msgid "impossible: not meta?\n"
 msgstr "مستحيل: أليس meta؟\n"
@@ -583,13 +583,13 @@ msgid "KDGKBDIACR(UC): %s: Unable to get accent table"
 msgstr "KDGKBDIACR(UC): %s: تعذر الحصول على جدول النبرات"
 
 #: src/libkeymap/kmap.c:82 src/libkeymap/kmap.c:100
-#, c-format
-msgid "unable to get keymap %d"
+#, fuzzy, c-format
+msgid "unable to get keymap %u"
 msgstr "تعذر الحصول على خريطة المفاتيح %d"
 
 #: src/libkeymap/kmap.c:108
-#, c-format
-msgid "unable to unset key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to unset key %u for table %u"
 msgstr "تعذر إلغاء تعيين المفتاح %d للجدول %d"
 
 #: src/libkeymap/kmap.c:124
@@ -598,102 +598,102 @@ msgid "lk_add_key called with bad keycode %d"
 msgstr "استدعاء lk_add_key برمز مفتاح سيئ %d"
 
 #: src/libkeymap/kmap.c:131
-#, c-format
-msgid "adding map %d for key %d violates explicit keymaps line"
+#, fuzzy, c-format
+msgid "adding map %u for key %u violates explicit keymaps line"
 msgstr "إضافة الخريطة %d للمفتاح %d ينتهك سطر خرائط المفاتيح الصريح"
 
 #: src/libkeymap/kmap.c:147
-#, c-format
-msgid "unable to set key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to set key %u for table %u"
 msgstr "تعذر ضبط المفتاح %d للجدول %d"
 
-#: src/libkeymap/kmap.c:238
+#: src/libkeymap/kmap.c:239
 msgid "impossible error in lk_add_constants"
 msgstr "خطأ مستحيل في lk_add_constants"
 
-#: src/libkeymap/ksyms.c:178
+#: src/libkeymap/ksyms.c:179
 #, c-format
 msgid "unable to get symbol by wrong type: %d"
 msgstr "تعذر الحصول على الرمز بسبب نوع خاطئ: %d"
 
-#: src/libkeymap/ksyms.c:192
+#: src/libkeymap/ksyms.c:193
 #, c-format
 msgid "unable to get symbol of %d type by wrong index: %d"
 msgstr "تعذر الحصول على رمز من النوع %d بسبب فهرس خاطئ: %d"
 
-#: src/libkeymap/ksyms.c:392
+#: src/libkeymap/ksyms.c:393
 #, c-format
 msgid "assuming %s %s"
 msgstr "افتراض %s %s"
 
-#: src/libkeymap/ksyms.c:399
+#: src/libkeymap/ksyms.c:400
 #, c-format
 msgid "unknown keysym '%s'"
 msgstr "رمز مفتاح غير معروف '%s'"
 
-#: src/libkeymap/loadkeys.c:43
-#, c-format
-msgid "Keymap %d: Permission denied"
+#: src/libkeymap/loadkeys.c:44
+#, fuzzy, c-format
+msgid "Keymap %u: Permission denied"
 msgstr "خريطة المفاتيح %d: رُفض الإذن"
 
-#: src/libkeymap/loadkeys.c:59
-#, c-format
-msgid "keycode %d, table %d = %d%s"
+#: src/libkeymap/loadkeys.c:60
+#, fuzzy, c-format
+msgid "keycode %u, table %u = %d%s"
 msgstr "رمز المفتاح %d، الجدول %d = %d%s"
 
-#: src/libkeymap/loadkeys.c:60
+#: src/libkeymap/loadkeys.c:61
 msgid "    FAILED"
 msgstr "    فشل"
 
-#: src/libkeymap/loadkeys.c:63
-#, c-format
-msgid "failed to bind key %d to value %d"
+#: src/libkeymap/loadkeys.c:64
+#, fuzzy, c-format
+msgid "failed to bind key %u to value %d"
 msgstr "فشل ربط المفتاح %d بالقيمة %d"
 
-#: src/libkeymap/loadkeys.c:79
-#, c-format
-msgid "deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:80
+#, fuzzy, c-format
+msgid "deallocate keymap %u"
 msgstr "إلغاء تخصيص خريطة المفاتيح %d"
 
-#: src/libkeymap/loadkeys.c:85
-#, c-format
-msgid "KDSKBENT: %s: could not deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:86
+#, fuzzy, c-format
+msgid "KDSKBENT: %s: could not deallocate keymap %u"
 msgstr "KDSKBENT: %s: تعذر إلغاء تخصيص خريطة المفاتيح %d"
 
-#: src/libkeymap/loadkeys.c:102
+#: src/libkeymap/loadkeys.c:103
 #, c-format
 msgid "KDSKBENT: %s: cannot deallocate or clear keymap"
 msgstr "KDSKBENT: %s: لا يمكن إلغاء تخصيص خريطة المفاتيح أو مسحها"
 
-#: src/libkeymap/loadkeys.c:118
+#: src/libkeymap/loadkeys.c:119
 #, c-format
 msgid "KDSKBMODE: %s: could not switch to Unicode mode"
 msgstr "KDSKBMODE: %s: تعذر التحول إلى نمط يونيكود"
 
-#: src/libkeymap/loadkeys.c:144
+#: src/libkeymap/loadkeys.c:145
 #, c-format
 msgid "KDSKBMODE: %sr could not return to original keyboard mode"
 msgstr "KDSKBMODE: %sr تعذر العودة إلى وضع لوحة المفاتيح الأصلي"
 
-#: src/libkeymap/loadkeys.c:205
+#: src/libkeymap/loadkeys.c:206
 #, c-format
 msgid "failed to bind string '%s' to function %s"
 msgstr "فشل ربط السلسلة '%s' بالدالة %s"
 
-#: src/libkeymap/loadkeys.c:215
+#: src/libkeymap/loadkeys.c:216
 #, c-format
 msgid "failed to clear string %s"
 msgstr "فشل مسح السلسلة %s"
 
-#: src/libkeymap/loadkeys.c:233
+#: src/libkeymap/loadkeys.c:234
 msgid "too many compose definitions"
 msgstr "تعريفات تركيب كثيرة جداً"
 
-#: src/libkeymap/loadkeys.c:273
+#: src/libkeymap/loadkeys.c:274
 msgid "unable to load compose definitions because some of them are too large"
 msgstr "تعذر تحميل تعريفات التأليف لأن بعضها ضخم جداً"
 
-#: src/libkeymap/loadkeys.c:302
+#: src/libkeymap/loadkeys.c:303
 #, c-format
 msgid ""
 "\n"
@@ -720,7 +720,7 @@ msgstr[5] ""
 "\n"
 "تغير %d مفتاح"
 
-#: src/libkeymap/loadkeys.c:303
+#: src/libkeymap/loadkeys.c:304
 #, c-format
 msgid "Changed %d string"
 msgid_plural "Changed %d strings"
@@ -731,7 +731,7 @@ msgstr[3] "تغيرت %d سلاسل"
 msgstr[4] "تغيرت %d سلسلة"
 msgstr[5] "تغيرت %d سلسلة"
 
-#: src/libkeymap/loadkeys.c:311
+#: src/libkeymap/loadkeys.c:312
 #, c-format
 msgid "Loaded %d compose definition"
 msgid_plural "Loaded %d compose definitions"
@@ -742,26 +742,47 @@ msgstr[3] "حُمِلت %d تعريفات تأليف"
 msgstr[4] "حُمِل %d تعريف تأليف"
 msgstr[5] "حُمِل %d تعريف تأليف"
 
-#: src/libkeymap/loadkeys.c:316
+#: src/libkeymap/loadkeys.c:317
 msgid "(No change in compose definitions)"
 msgstr "(لا تغيير في تعريفات التأليف)"
 
-#: src/libkeymap/parser.y:170
+#: src/libkeymap/parser.y:173
 #, c-format
 msgid "loadkeys: don't know how to compose for %s"
 msgstr "loadkeys: لا توجد معرفة بكيفية التأليف لـ %s"
 
-#: src/libkeymap/parser.y:265
+#: src/libkeymap/parser.y:192
+#, fuzzy, c-format
+msgid "unknown keymap feature %s"
+msgstr "رمز مفتاح غير معروف '%s'"
+
+#: src/libkeymap/parser.y:292
+#, c-format
+msgid "keymap range %d-%d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:304
+#, c-format
+msgid "keymap number %d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:317
 #, c-format
 msgid "'%s' is not a function key symbol"
 msgstr "'%s' ليس رمزاً لمفتاح وظيفة"
 
-#: src/libkeymap/parser.y:353
+#: src/libkeymap/parser.y:363 src/libkeymap/parser.y:431
+#: src/libkeymap/parser.y:443
 #, c-format
-msgid "too many (%ld) entries on one line"
+msgid "keycode %d out of range [0, %d], ignoring"
+msgstr ""
+
+#: src/libkeymap/parser.y:414 src/libkeymap/parser.y:475
+#, fuzzy, c-format
+msgid "too many (%zu) entries on one line"
 msgstr "مدخلات كثيرة جداً (%ld) في سطر واحد"
 
-#: src/libkeymap/parser.y:422
+#: src/libkeymap/parser.y:500
 #, c-format
 msgid "Loading %s"
 msgstr "يجري تحميل %s"
@@ -856,39 +877,39 @@ msgstr ""
 "يبدو أن هذه النواة أقدم من 1.1.92\n"
 "لا يوجد جدول مقابلة يونيكود مُحمل."
 
-#: src/libkfont/loadunimap.c:166
+#: src/libkfont/loadunimap.c:170
 #, c-format
 msgid "%s: Glyph number (0x%x) larger than font length"
 msgstr "%s: رقم الرمز (0x%x) أكبر من طول الخط"
 
-#: src/libkfont/loadunimap.c:172
+#: src/libkfont/loadunimap.c:176
 #, c-format
 msgid "%s: Bad end of range (0x%x)\n"
 msgstr "%s: نهاية نطاق سيئة (0x%x)\n"
 
-#: src/libkfont/loadunimap.c:211
+#: src/libkfont/loadunimap.c:215
 #, c-format
 msgid ""
 "%s: Unicode range U+%x-U+%x not of the same length as font position range "
 "0x%x-0x%x"
 msgstr "%s: نطاق يونيكود U+%x-U+%x ليس بنفس طول نطاق موضع الخط 0x%x-0x%x"
 
-#: src/libkfont/loadunimap.c:236
+#: src/libkfont/loadunimap.c:240
 #, c-format
 msgid "%s: trailing junk (%s) ignored"
 msgstr "%s: جرى تجاهل المخلفات اللاحقة (%s)"
 
-#: src/libkfont/loadunimap.c:265
+#: src/libkfont/loadunimap.c:269
 #, c-format
 msgid "Loading unicode map from file %s"
 msgstr "يجري تحميل خريطة يونيكود من الملف %s"
 
-#: src/libkfont/loadunimap.c:271
+#: src/libkfont/loadunimap.c:275
 #, c-format
 msgid "%s: Warning: line too long"
 msgstr "%s: تحذير: السطر طويل جداً"
 
-#: src/libkfont/loadunimap.c:279
+#: src/libkfont/loadunimap.c:283
 msgid ""
 "not loading empty unimap\n"
 "(if you insist: use option -f to override)"
@@ -896,7 +917,7 @@ msgstr ""
 "لن تجري عملية تحميل خريطة يونيكود فارغة\n"
 "(إذا كنت مصراً: استخدم الخيار -f للتجاوز)"
 
-#: src/libkfont/loadunimap.c:301
+#: src/libkfont/loadunimap.c:305
 #, c-format
 msgid "# %d entry"
 msgid_plural "# %d entries"
@@ -907,25 +928,25 @@ msgstr[3] "# %d مدخلات"
 msgstr[4] "# %d مدخلاً"
 msgstr[5] "# %d مدخل"
 
-#: src/libkfont/loadunimap.c:316 src/libkfont/mapscrn.c:100
-#: src/libkfont/mapscrn.c:230 src/loadkeys.c:341 src/openvt.c:461
+#: src/libkfont/loadunimap.c:320 src/libkfont/mapscrn.c:100
+#: src/libkfont/mapscrn.c:230 src/loadkeys.c:411 src/openvt.c:461
 #: src/psfxtable.c:120 src/psfxtable.c:127 src/psfxtable.c:136
 #: src/psfxtable.c:143
 #, c-format
 msgid "Unable to open file: %s: %m"
 msgstr "تعذر فتح الملف: %s: %m"
 
-#: src/libkfont/loadunimap.c:328
+#: src/libkfont/loadunimap.c:332
 #, c-format
 msgid "Saved unicode map on `%s'"
 msgstr "حُفظت خريطة يونيكود في `%s'"
 
-#: src/libkfont/loadunimap.c:377
+#: src/libkfont/loadunimap.c:381
 msgid "Appended Unicode map"
 msgstr "أُلحقت خريطة يونيكود"
 
 #: src/libkfont/mapscrn.c:94 src/libkfont/setfont.c:312
-#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:293
+#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:363
 #, c-format
 msgid "Unable to find file: %s"
 msgstr "تعذر العثور على الملف: %s"
@@ -964,105 +985,129 @@ msgstr "لا يمكن قراءة خريطة المِعراض"
 msgid "Saved screen map in `%s'"
 msgstr "حُفظت خريطة الشاشة في `%s'"
 
-#: src/libkfont/psffontop.c:46
+#: src/libkfont/psffontop.c:48
 msgid "short ucs2 unicode table"
 msgstr "جدول يونيكود ucs2 قصير"
 
-#: src/libkfont/psffontop.c:67
+#: src/libkfont/psffontop.c:69
 msgid "short utf8 unicode table"
 msgstr "جدول يونيكود utf8 قصير"
 
-#: src/libkfont/psffontop.c:70
+#: src/libkfont/psffontop.c:72
 msgid "bad utf8"
 msgstr "utf8 سيئ"
 
-#: src/libkfont/psffontop.c:73
+#: src/libkfont/psffontop.c:75
 msgid "unknown utf8 error"
 msgstr "خطأ utf8 غير معروف"
 
-#: src/libkfont/psffontop.c:98
+#: src/libkfont/psffontop.c:100
 msgid "short unicode table"
 msgstr "جدول يونيكود قصير"
 
-#: src/libkfont/psffontop.c:173
+#: src/libkfont/psffontop.c:175
 msgid "Error reading input font"
 msgstr "خطأ أثناء قراءة خط الإدخال"
 
-#: src/libkfont/psffontop.c:179
+#: src/libkfont/psffontop.c:181
 msgid "Font is too big"
 msgstr "الخط ضخم جداً"
 
-#: src/libkfont/psffontop.c:221
+#: src/libkfont/psffontop.c:223
 msgid "Bad call of readpsffont"
 msgstr "استدعاء سيئ لـ readpsffont"
 
-#: src/libkfont/psffontop.c:237
+#: src/libkfont/psffontop.c:239
 #, c-format
 msgid "Unsupported psf file mode (%d)"
 msgstr "نمط ملف psf غير متاح (%d)"
 
-#: src/libkfont/psffontop.c:254
+#: src/libkfont/psffontop.c:256
 #, c-format
 msgid "Unsupported psf version (%d)"
 msgstr "إصدار psf غير متاح (%d)"
 
-#: src/libkfont/psffontop.c:270
+#: src/libkfont/psffontop.c:272
 msgid "zero input font length?"
 msgstr "طول خط الإدخال صفر؟"
 
-#: src/libkfont/psffontop.c:274
+#: src/libkfont/psffontop.c:276
 msgid "zero input character size?"
 msgstr "حجم محرف الإدخال صفر؟"
 
-#: src/libkfont/psffontop.c:287
-#, c-format
-msgid "Input file: bad input length (%d)"
+#: src/libkfont/psffontop.c:280
+#, fuzzy, c-format
+msgid "font bitmap exceeds input length (%u)"
 msgstr "ملف الإدخال: طول إدخال سيئ (%d)"
 
+#: src/libkfont/psffontop.c:288
+#, c-format
+msgid "character size %u is invalid for width %u"
+msgstr ""
+
+#: src/libkfont/psffontop.c:296
+#, c-format
+msgid "character size %u does not match %ux%u font"
+msgstr ""
+
+#: src/libkfont/psffontop.c:305
+msgid "unexpected data after font bitmap"
+msgstr ""
+
 #: src/libkfont/psffontop.c:327
+#, c-format
+msgid "font position range %u+%u overflows"
+msgstr ""
+
+#: src/libkfont/psffontop.c:333
+#, c-format
+msgid "Unicode table is too large (%zu entries)"
+msgstr ""
+
+#: src/libkfont/psffontop.c:358
 msgid "Input file: trailing garbage"
 msgstr "ملف الإدخال: مخلفات زائدة في النهاية"
 
-#: src/libkfont/psffontop.c:364
+#: src/libkfont/psffontop.c:395
 #, c-format
 msgid "illegal unicode %d"
 msgstr "ترميز يونيكود غير قانوني %d"
 
-#: src/libkfont/psffontop.c:468
+#: src/libkfont/psffontop.c:499
 msgid "Cannot write font file header"
 msgstr "تعذر كتابة ترويسة ملف الخط"
 
-#: src/libkfont/psffontop.c:501
+#: src/libkfont/psffontop.c:532
 msgid "Cannot write font file"
 msgstr "تعذر كتابة ملف الخط"
 
-#: src/libkfont/psfxtable.c:98
+#: src/libkfont/psfxtable.c:100
 msgid "Warning: line too long"
 msgstr "تحذير: السطر طويل جداً"
 
-#: src/libkfont/psfxtable.c:125
+#: src/libkfont/psfxtable.c:127
 #, c-format
 msgid "Glyph number (0x%x) past end of font"
 msgstr "رقم الرمز (0x%x) تجاوز نهاية الخط"
 
-#: src/libkfont/psfxtable.c:129
+#: src/libkfont/psfxtable.c:131
 #, c-format
 msgid "Bad end of range (0x%x)"
 msgstr "نهاية نطاق سيئة (0x%x)"
 
-#: src/libkfont/psfxtable.c:155
+#: src/libkfont/psfxtable.c:157
 msgid ""
 "Corresponding to a range of font positions, there should be a Unicode range"
 msgstr "مقابل نطاق مواضع الخط، يجب أن يكون هناك نطاق يونيكود (Unicode)"
 
-#: src/libkfont/psfxtable.c:167
+#: src/libkfont/psfxtable.c:169
 #, c-format
 msgid ""
 "Unicode range U+%x-U+%x not of the same length as font position range "
 "0x%x-0x%x"
 msgstr "نطاق يونيكود U+%x-U+%x ليس بنفس طول نطاق موضع الخط 0x%x-0x%x"
 
-#: src/libkfont/psfxtable.c:201
+#: src/libkfont/psfxtable.c:203
 #, c-format
 msgid "trailing junk (%s) ignored"
 msgstr "جُوهلت المخلفات اللاحقة (%s)"
@@ -1203,72 +1248,85 @@ msgstr "الاستخدام: %s [خيار...] [ملف_خريطة...]\n"
 msgid "Default keymap: %s\n"
 msgstr "خريطة المفاتيح المبدئية: %s\n"
 
-#: src/loadkeys.c:127
+#: src/loadkeys.c:83
+#, fuzzy, c-format
+msgid "Unknown keymap feature: '%s'"
+msgstr "رمز مفتاح غير معروف '%s'"
+
+#: src/loadkeys.c:177
 msgid "Specifies model used to choose component names."
 msgstr "يحدد الطراز المستخدم لاختيار أسماء المكونات."
 
-#: src/loadkeys.c:128
+#: src/loadkeys.c:178
 msgid "Specifies layout used to choose component names."
 msgstr "يحدد التخطيط المستخدم لاختيار أسماء المكونات."
 
-#: src/loadkeys.c:129
+#: src/loadkeys.c:179
 msgid "Specifies layout variant used to choose component names."
 msgstr "يحدد تنويعة التخطيط المستخدمة لاختيار أسماء المكونات."
 
-#: src/loadkeys.c:130
+#: src/loadkeys.c:180
 msgid "Adds an option used to choose component names."
 msgstr "يضيف خياراً مستخدماً لاختيار أسماء المكونات."
 
-#: src/loadkeys.c:131
+#: src/loadkeys.c:181
 msgid "Use LOCALE to search an appropriate compose file."
 msgstr "استخدم LOCALE للبحث عن ملف تأليف (compose) مناسب."
 
-#: src/loadkeys.c:134
+#: src/loadkeys.c:183
+msgid "enable keymap feature (or 'auto' to probe)."
+msgstr ""
+
+#: src/loadkeys.c:184
+msgid "disable keymap feature."
+msgstr ""
+
+#: src/loadkeys.c:186
 msgid "force conversion to ASCII."
 msgstr "فرض التحويل إلى ASCII."
 
-#: src/loadkeys.c:135
+#: src/loadkeys.c:187
 msgid "output a binary keymap to stdout."
 msgstr "إخراج خريطة مفاتيح ثنائية إلى stdout."
 
-#: src/loadkeys.c:136
+#: src/loadkeys.c:188
 msgid "clear kernel compose table."
 msgstr "مسح جدول التركيب في النواة."
 
-#: src/loadkeys.c:137
+#: src/loadkeys.c:189
 msgid "load default."
 msgstr "تحميل المبدئي."
 
-#: src/loadkeys.c:138
+#: src/loadkeys.c:190
 msgid "output a 'defkeymap.c' to stdout."
 msgstr "إخراج 'defkeymap.c' إلى stdout."
 
-#: src/loadkeys.c:139
+#: src/loadkeys.c:191
 msgid "search and parse keymap without action."
 msgstr "بحث وتحليل خريطة المفاتيح دون تنفيذ إجراء."
 
-#: src/loadkeys.c:140
+#: src/loadkeys.c:192
 msgid "clear kernel string table."
 msgstr "مسح جدول السلاسل النصية في النواة."
 
-#: src/loadkeys.c:141
+#: src/loadkeys.c:193
 msgid "force conversion to Unicode."
 msgstr "فرض التحويل إلى يونيكود."
 
-#: src/loadkeys.c:143
+#: src/loadkeys.c:195
 msgid "output a text keymap to stdout."
 msgstr "إخراج خريطة مفاتيح نصية إلى stdout."
 
-#: src/loadkeys.c:166
+#: src/loadkeys.c:220
 msgid "Unable to create kbdfile context"
 msgstr "عجز عن إنشاء سياق kbdfile"
 
-#: src/loadkeys.c:246
+#: src/loadkeys.c:306
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "الخياران %s و %s متنافيان."
 
-#: src/loadkeys.c:263
+#: src/loadkeys.c:323
 msgid ""
 "Warning: loading non-Unicode keymap on Unicode console\n"
 "    (perhaps you want to do `kbd_mode -a'?)"
@@ -1276,7 +1334,7 @@ msgstr ""
 "تحذير: تحميل خريطة مفاتيح ليست يونيكود على طرفية يونيكود\n"
 "    (ربما ترغب في تنفيذ `kbd_mode -a'؟)"
 
-#: src/loadkeys.c:274
+#: src/loadkeys.c:334
 msgid ""
 "Warning: loading Unicode keymap on non-Unicode console\n"
 "    (perhaps you want to do `kbd_mode -u'?)"
@@ -1284,7 +1342,12 @@ msgstr ""
 "تحذير: تحميل خريطة مفاتيح يونيكود على طرفية ليست يونيكود\n"
 "    (ربما ترغب في تنفيذ `kbd_mode -u'؟)"
 
-#: src/loadkeys.c:289 src/loadkeys.c:319 src/loadkeys.c:333
+#: src/loadkeys.c:349
+#, fuzzy
+msgid "Unable to check console keymap features"
+msgstr "تعذر قراءة وضع الطرفية"
+
+#: src/loadkeys.c:359 src/loadkeys.c:389 src/loadkeys.c:403
 #, c-format
 msgid "Unable to create kbdfile instance: %m"
 msgstr "عجز عن إنشاء نموذج kbdfile: %m"
@@ -2051,52 +2114,77 @@ msgstr "مستخدم غير معروف"
 msgid "stdin is not a tty"
 msgstr "المدخل القياسي (stdin) ليس tty"
 
-#: src/vlock/vt.c:147
+#: src/vlock/vt.c:148
 #, c-format
 msgid "This tty (%s) is not a virtual console.\n"
 msgstr "هذا الـ tty (%s) ليس طرفية افتراضية.\n"
 
-#: src/vlock/vt.c:154
+#: src/vlock/vt.c:155 src/vlock/vt.c:179 src/vlock/vt.c:186 src/vlock/vt.c:225
 #, c-format
 msgid "The entire console display cannot be locked.\n"
 msgstr "لا يمكن قفل كامل عرض الطرفية.\n"
 
-#: src/xkbsupport.c:316
+#: src/xkbsupport.c:333
 #, c-format
 msgid "unable to convert unnamed non-Unicode xkb symbol `%s'"
 msgstr "تعذر تحويل رمز xkb غير يونيكود المجهول الاسم `%s'"
 
-#: src/xkbsupport.c:328
+#: src/xkbsupport.c:345
 #, c-format
 msgid "unable to convert unnamed unicode xkb symbol `%s'"
 msgstr "تعذر تحويل رمز xkb يونيكود المجهول الاسم `%s'"
 
-#: src/xkbsupport.c:481 src/xkbsupport.c:517
+#: src/xkbsupport.c:549 src/xkbsupport.c:611
 msgid "failed to get name of keysym"
 msgstr "فشل الحصول على اسم keysym"
 
-#: src/xkbsupport.c:535
+#: src/xkbsupport.c:629
 #, c-format
 msgid "keycode %u layout %u level %u has %d symbols; using the first one"
 msgstr "رمز المفتاح %u تخطيط %u مستوى %u يملك %d رموز؛ سيُستخدم الأول منها"
 
-#: src/xkbsupport.c:701
+#: src/xkbsupport.c:908
+#, c-format
+msgid ""
+"unable to convert XKB layouts: kernel keymap table limit (%d) exceeded by "
+"combining LevelFive with momentary and multi-group selection"
+msgstr ""
+
+#: src/xkbsupport.c:1058
 #, c-format
 msgid "unable to convert XKB layouts: unsupported layout count %u"
 msgstr "تعذر تحويل تخطيطات XKB: عدد التخطيطات %u غير مدعوم"
 
-#: src/xkbsupport.c:1325
-#, c-format
-msgid "kernel can handle only %d compose definitions, but xkb needs %zu"
+#: src/xkbsupport.c:1763
+#, fuzzy, c-format
+msgid ""
+"kernel supports at most %d compose definitions, but xkb defines %zu; keeping "
+"the %d highest-priority rules"
 msgstr "تستطيع النواة معالجة %d تعريفات تأليف فقط، لكن xkb يحتاج %zu"
 
-#: src/xkbsupport.c:1363
+#: src/xkbsupport.c:1949
+msgid ""
+"unsupported xkb option `grp:shifts_toggle': switching groups with both Shift "
+"keys can leave Shift stuck on the Linux console"
+msgstr ""
+
+#: src/xkbsupport.c:1964
+#, fuzzy, c-format
+msgid "unrecognized xkb model `%s'"
+msgstr "معطى غير معروف: %s"
+
+#: src/xkbsupport.c:1969
+#, fuzzy, c-format
+msgid "unrecognized xkb layout `%s'"
+msgstr "معطى غير معروف: %s"
+
+#: src/xkbsupport.c:1987
 #, c-format
 msgid "too many layouts specified. At the moment, you can use no more than %d"
 msgstr ""
 "حُدد عدد كبير جداً من التخطيطات. في الوقت الحالي، لا يمكنك استخدام أكثر من %d"
 
-#: src/xkbsupport.c:1372
+#: src/xkbsupport.c:1996
 #, c-format
 msgid ""
 "xkb compose table for locale `%s' was not found; continuing without compose "

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kbd 2.10-rc1\n"
 "Report-Msgid-Bugs-To: Alexey Gladkov <gladkov.alexey@gmail.com>\n"
-"POT-Creation-Date: 2026-05-25 09:14+0200\n"
+"POT-Creation-Date: 2026-12-09 18:51+0100\n"
 "PO-Revision-Date: 2026-05-24 19:07+0200\n"
 "Last-Translator: Göran Uddeborg <goeran@uddeborg.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -29,7 +29,7 @@ msgstr "Användning: %s [flagga…] N\n"
 
 #: src/chvt.c:55 src/clrunimap.c:44 src/deallocvt.c:49 src/dumpkeys.c:98
 #: src/fgconsole.c:46 src/getunimap.c:64 src/kbd_mode.c:94 src/kbdinfo.c:65
-#: src/loadkeys.c:133 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
+#: src/loadkeys.c:185 src/loadunimap.c:56 src/mapscrn.c:54 src/setfont.c:183
 #: src/setkeycodes.c:86 src/setlogcons.c:56 src/setmetamode.c:90
 #: src/setpalette.c:40 src/setvtrgb.c:157 src/showconsolefont.c:133
 msgid "the console device to be used."
@@ -37,7 +37,7 @@ msgstr "konsolenheten att använda."
 
 #: src/chvt.c:56 src/clrunimap.c:46 src/deallocvt.c:50 src/dumpkeys.c:101
 #: src/fgconsole.c:49 src/getkeycodes.c:47 src/getunimap.c:66 src/kbd_mode.c:96
-#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:146 src/loadunimap.c:58
+#: src/kbdinfo.c:67 src/kbdrate.c:354 src/loadkeys.c:198 src/loadunimap.c:58
 #: src/mapscrn.c:57 src/openvt.c:318 src/outpsfheader.c:40 src/screendump.c:64
 #: src/setfont.c:190 src/setkeycodes.c:88 src/setleds.c:217 src/setlogcons.c:58
 #: src/setmetamode.c:92 src/setpalette.c:42 src/setvtrgb.c:159
@@ -47,7 +47,7 @@ msgstr "skriv ut detta användningsmeddelande."
 
 #: src/chvt.c:57 src/clrunimap.c:45 src/deallocvt.c:51 src/dumpkeys.c:100
 #: src/fgconsole.c:48 src/getkeycodes.c:48 src/getunimap.c:65 src/kbd_mode.c:95
-#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:145 src/loadunimap.c:57
+#: src/kbdinfo.c:66 src/kbdrate.c:353 src/loadkeys.c:197 src/loadunimap.c:57
 #: src/mapscrn.c:56 src/openvt.c:317 src/outpsfheader.c:39 src/screendump.c:63
 #: src/setfont.c:189 src/setkeycodes.c:87 src/setleds.c:215 src/setlogcons.c:57
 #: src/setmetamode.c:91 src/setpalette.c:41 src/setvtrgb.c:158
@@ -62,7 +62,7 @@ msgstr "Inte tillräckligt med argument."
 #: src/chvt.c:88 src/clrunimap.c:72 src/deallocvt.c:80 src/dumpkeys.c:170
 #: src/fgconsole.c:74 src/getkeycodes.c:67 src/getunimap.c:94
 #: src/kbd_mode.c:153 src/kbdinfo.c:100 src/libcommon/getfd.c:88
-#: src/loadkeys.c:252 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
+#: src/loadkeys.c:312 src/loadunimap.c:88 src/mapscrn.c:90 src/openvt.c:378
 #: src/resizecons.c:168 src/setfont.c:321 src/setkeycodes.c:117
 #: src/setlogcons.c:96 src/setmetamode.c:116 src/setpalette.c:80
 #: src/setvesablank.c:31 src/setvtrgb.c:202 src/showconsolefont.c:173
@@ -177,18 +177,18 @@ msgid ""
 msgstr ""
 "tolka teckenåtgärdsskoder som om de är från den angivna teckenuppsättningen."
 
-#: src/dumpkeys.c:99 src/loadkeys.c:144 src/mapscrn.c:55 src/openvt.c:316
+#: src/dumpkeys.c:99 src/loadkeys.c:196 src/mapscrn.c:55 src/openvt.c:316
 #: src/setfont.c:188 src/setleds.c:216 src/showconsolefont.c:135
 msgid "be more verbose."
 msgstr "var mer utförlig."
 
-#: src/dumpkeys.c:145 src/libkeymap/parser.y:202
+#: src/dumpkeys.c:145 src/libkeymap/parser.y:242
 #, c-format
 msgid "unknown charset %s - ignoring charset request\n"
 msgstr "okänd teckenuppsättning %s - ignorerar begäran om teckenuppsättning\n"
 
 #: src/dumpkeys.c:174 src/kbd_mode.c:158 src/kbd_mode.c:167 src/kbdinfo.c:117
-#: src/loadkeys.c:256 src/showconsolefont.c:176 src/showkey.c:33
+#: src/loadkeys.c:316 src/showconsolefont.c:176 src/showkey.c:33
 msgid "Unable to read keyboard mode"
 msgstr "Kan inte läsa av tangentbordsläget"
 
@@ -328,15 +328,15 @@ msgstr ""
 "     eller: %1$s [flagga…] gkbled  [scrolllock|numlock|capslock]\n"
 
 #: src/kbdinfo.c:29
-#, c-format
+#, fuzzy, c-format
 msgid ""
-"The utility allows to read and check various parameters\n"
+"The utility allows reading and checking various parameters\n"
 "of the keyboard and virtual console.\n"
 msgstr ""
 "Verktyget gör att man kan läsa och styra olika parametrar\n"
 "för tangentbordet och den virtuella konsolen.\n"
 
-#: src/kbdinfo.c:104 src/loadkeys.c:258
+#: src/kbdinfo.c:104 src/loadkeys.c:318
 msgid "Unable to read console mode"
 msgstr "Kan inte läsa av konsolläget"
 
@@ -400,7 +400,7 @@ msgstr ""
 msgid "do not set new values, but only display the current ones."
 msgstr "ställ inte in nya värden, visa bara de nuvarande."
 
-#: src/kbdrate.c:352 src/loadkeys.c:142
+#: src/kbdrate.c:352 src/loadkeys.c:194
 msgid "suppress all normal output."
 msgstr "undertryck all normal utskrift."
 
@@ -471,56 +471,56 @@ msgstr "förberedelse av strömningsdekomprimeraren zstd misslyckades"
 msgid "%s: unable to decompress stream: %s"
 msgstr "%s: kan inte dekomprimera strömmen: %s"
 
-#: src/libkeymap/analyze.l:41
+#: src/libkeymap/analyze.l:42
 msgid "includes are nested too deeply"
 msgstr "inkluderingar är nästade för djupt"
 
-#: src/libkeymap/analyze.l:148 src/libkeymap/analyze.l:224
-#: src/libkeymap/analyze.l:265 src/libkeymap/analyze.l:401
+#: src/libkeymap/analyze.l:149 src/libkeymap/analyze.l:225
+#: src/libkeymap/analyze.l:266 src/libkeymap/analyze.l:431
 #: src/libkeymap/common.c:164 src/libkeymap/diacr.c:48 src/libkeymap/diacr.c:59
 #: src/libkeymap/diacr.c:73 src/libkeymap/diacr.c:84 src/libkeymap/func.c:46
 #: src/libkeymap/func.c:52 src/libkeymap/kmap.c:60 src/libkeymap/kmap.c:68
-#: src/libkeymap/loadkeys.c:160 src/libkeymap/parser.y:315
-#: src/libkeymap/parser.y:402 src/screendump.c:120 src/screendump.c:123
-#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:566
-#: src/xkbsupport.c:573 src/xkbsupport.c:910
+#: src/libkeymap/loadkeys.c:161 src/libkeymap/parser.y:376
+#: src/libkeymap/parser.y:480 src/screendump.c:120 src/screendump.c:123
+#: src/screendump.c:165 src/screendump.c:195 src/xkbsupport.c:660
+#: src/xkbsupport.c:667 src/xkbsupport.c:1258
 msgid "out of memory"
 msgstr "minnet slut"
 
-#: src/libkeymap/analyze.l:261
+#: src/libkeymap/analyze.l:262
 #, c-format
 msgid "switching to %s"
 msgstr "byter till %s"
 
-#: src/libkeymap/analyze.l:272
+#: src/libkeymap/analyze.l:273
 #, c-format
 msgid "cannot open include file %s"
 msgstr "kan inte öppna include-filen %s"
 
-#: src/libkeymap/analyze.l:292
+#: src/libkeymap/analyze.l:314
 #, c-format
 msgid "unable to parse number: %s"
 msgstr "kan inte tolka talet: %s"
 
-#: src/libkeymap/analyze.l:297
+#: src/libkeymap/analyze.l:319
 #, c-format
 msgid "value must be a positive number: %s"
 msgstr "värdet måste vara ett positivt tal: %s"
 
-#: src/libkeymap/analyze.l:302
+#: src/libkeymap/analyze.l:324
 #, c-format
 msgid "value must be less than %lld: %s"
 msgstr "värdet måste vara mindre än %lld: %s"
 
-#: src/libkeymap/analyze.l:336
+#: src/libkeymap/analyze.l:358
 msgid "string too long"
 msgstr "strängen är för lång"
 
-#: src/libkeymap/analyze.l:418
+#: src/libkeymap/analyze.l:451
 msgid "expected filename between quotes"
 msgstr "ett filnamn inom citationstecken förväntades"
 
-#: src/libkeymap/analyze.l:457
+#: src/libkeymap/analyze.l:490
 #, c-format
 msgid "unicode keysym out of range: %s"
 msgstr "unicode-tangentsymbol utanför intervallet: %s"
@@ -531,26 +531,26 @@ msgid "unable to initialize array: %s"
 msgstr "kan inte initiera vektor: %s"
 
 #: src/libkeymap/diacr.c:30 src/libkeymap/diacr.c:98
-#, c-format
-msgid "Index %d in the accent table does not exist"
+#, fuzzy, c-format
+msgid "Index %u in the accent table does not exist"
 msgstr "Index %d i accenttabellen finns inte"
 
 #: src/libkeymap/diacr.c:105
 msgid "Unable to remove item from the diacritical table"
 msgstr "Kan inte ta bort ett element från tabellen över diakritiska tecken"
 
-#: src/libkeymap/dump.c:85 src/libkeymap/loadkeys.c:30
-#, c-format
-msgid "can not bind key %d to value %d because it is too large"
+#: src/libkeymap/dump.c:94 src/libkeymap/loadkeys.c:31
+#, fuzzy, c-format
+msgid "can not bind key %u to value %d because it is too large"
 msgstr ""
 "det gick inte att binda tangenten %d till värdet %d för att det är för stort"
 
-#: src/libkeymap/dump.c:97 src/libkfont/mapscrn.c:253
+#: src/libkeymap/dump.c:106 src/libkfont/mapscrn.c:253
 #: src/libkfont/mapscrn.c:258
 msgid "Error writing map to file"
 msgstr "Fel vid skrivning av avbildningen till en fil"
 
-#: src/libkeymap/dump.c:546
+#: src/libkeymap/dump.c:558
 #, c-format
 msgid "impossible: not meta?\n"
 msgstr "omöjligt: inte meta?\n"
@@ -595,13 +595,13 @@ msgid "KDGKBDIACR(UC): %s: Unable to get accent table"
 msgstr "KDGKBDIACR(UC): %s: Kan inte hämta accenttabell"
 
 #: src/libkeymap/kmap.c:82 src/libkeymap/kmap.c:100
-#, c-format
-msgid "unable to get keymap %d"
+#, fuzzy, c-format
+msgid "unable to get keymap %u"
 msgstr "kan inte hämta tangentavbildning %d"
 
 #: src/libkeymap/kmap.c:108
-#, c-format
-msgid "unable to unset key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to unset key %u for table %u"
 msgstr "kan inte ta bort tangent %d i tabell %d"
 
 #: src/libkeymap/kmap.c:124
@@ -610,104 +610,104 @@ msgid "lk_add_key called with bad keycode %d"
 msgstr "lk_add_key anropad med felaktig tangentkod %d"
 
 #: src/libkeymap/kmap.c:131
-#, c-format
-msgid "adding map %d for key %d violates explicit keymaps line"
+#, fuzzy, c-format
+msgid "adding map %u for key %u violates explicit keymaps line"
 msgstr ""
 "att lägga till avbildning %d för tangent %d bryter mot explicit keymaps-rad"
 
 #: src/libkeymap/kmap.c:147
-#, c-format
-msgid "unable to set key %d for table %d"
+#, fuzzy, c-format
+msgid "unable to set key %u for table %u"
 msgstr "kan inte sätta nyckel %d för tabell %d"
 
-#: src/libkeymap/kmap.c:238
+#: src/libkeymap/kmap.c:239
 msgid "impossible error in lk_add_constants"
 msgstr "omöjligt fel i lk_add_constants"
 
-#: src/libkeymap/ksyms.c:178
+#: src/libkeymap/ksyms.c:179
 #, c-format
 msgid "unable to get symbol by wrong type: %d"
 msgstr "kan inte hämta symbol enligt fel typ: %d"
 
-#: src/libkeymap/ksyms.c:192
+#: src/libkeymap/ksyms.c:193
 #, c-format
 msgid "unable to get symbol of %d type by wrong index: %d"
 msgstr "kan inte hämta symbol av typ %d enligt fel index: %d"
 
-#: src/libkeymap/ksyms.c:392
+#: src/libkeymap/ksyms.c:393
 #, c-format
 msgid "assuming %s %s"
 msgstr "antar %s %s"
 
-#: src/libkeymap/ksyms.c:399
+#: src/libkeymap/ksyms.c:400
 #, c-format
 msgid "unknown keysym '%s'"
 msgstr "okänd teckensymbol ”%s”"
 
-#: src/libkeymap/loadkeys.c:43
-#, c-format
-msgid "Keymap %d: Permission denied"
+#: src/libkeymap/loadkeys.c:44
+#, fuzzy, c-format
+msgid "Keymap %u: Permission denied"
 msgstr "Tangentavbildning %d: Åtkomst nekas"
 
-#: src/libkeymap/loadkeys.c:59
-#, c-format
-msgid "keycode %d, table %d = %d%s"
+#: src/libkeymap/loadkeys.c:60
+#, fuzzy, c-format
+msgid "keycode %u, table %u = %d%s"
 msgstr "tangentkod %d, tabell %d = %d%s"
 
-#: src/libkeymap/loadkeys.c:60
+#: src/libkeymap/loadkeys.c:61
 msgid "    FAILED"
 msgstr "    MISSLYCKADES"
 
-#: src/libkeymap/loadkeys.c:63
-#, c-format
-msgid "failed to bind key %d to value %d"
+#: src/libkeymap/loadkeys.c:64
+#, fuzzy, c-format
+msgid "failed to bind key %u to value %d"
 msgstr "misslyckades att binda tangent %d till värdet %d"
 
-#: src/libkeymap/loadkeys.c:79
-#, c-format
-msgid "deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:80
+#, fuzzy, c-format
+msgid "deallocate keymap %u"
 msgstr "avallokera tangentavbildning %d"
 
-#: src/libkeymap/loadkeys.c:85
-#, c-format
-msgid "KDSKBENT: %s: could not deallocate keymap %d"
+#: src/libkeymap/loadkeys.c:86
+#, fuzzy, c-format
+msgid "KDSKBENT: %s: could not deallocate keymap %u"
 msgstr "KDSKBENT: %s: kunde inte avallokera tangentavbildning %d"
 
-#: src/libkeymap/loadkeys.c:102
+#: src/libkeymap/loadkeys.c:103
 #, c-format
 msgid "KDSKBENT: %s: cannot deallocate or clear keymap"
 msgstr "KDSKBENT: %s: kan inte avallokera eller tömma tangentavbildningen"
 
-#: src/libkeymap/loadkeys.c:118
+#: src/libkeymap/loadkeys.c:119
 #, c-format
 msgid "KDSKBMODE: %s: could not switch to Unicode mode"
 msgstr "KDSKBMODE: %s: kunde inte byta till Unicode-läge"
 
-#: src/libkeymap/loadkeys.c:144
+#: src/libkeymap/loadkeys.c:145
 #, c-format
 msgid "KDSKBMODE: %sr could not return to original keyboard mode"
 msgstr "KDSKBMODE: %sr kunde inte återgå till originaltangentbordsläget"
 
-#: src/libkeymap/loadkeys.c:205
+#: src/libkeymap/loadkeys.c:206
 #, c-format
 msgid "failed to bind string '%s' to function %s"
 msgstr "misslyckades att binda strängen ”%s” till funktionen %s"
 
-#: src/libkeymap/loadkeys.c:215
+#: src/libkeymap/loadkeys.c:216
 #, c-format
 msgid "failed to clear string %s"
 msgstr "misslyckades att tömma strängen %s"
 
-#: src/libkeymap/loadkeys.c:233
+#: src/libkeymap/loadkeys.c:234
 msgid "too many compose definitions"
 msgstr "för många kompositionsdefinitioner"
 
-#: src/libkeymap/loadkeys.c:273
+#: src/libkeymap/loadkeys.c:274
 msgid "unable to load compose definitions because some of them are too large"
 msgstr ""
 "kan inte ladda sammansättningsdefinitioner eftersom några av dem är för stora"
 
-#: src/libkeymap/loadkeys.c:302
+#: src/libkeymap/loadkeys.c:303
 #, c-format
 msgid ""
 "\n"
@@ -722,40 +722,61 @@ msgstr[1] ""
 "\n"
 "Ändrade %d nycklar"
 
-#: src/libkeymap/loadkeys.c:303
+#: src/libkeymap/loadkeys.c:304
 #, c-format
 msgid "Changed %d string"
 msgid_plural "Changed %d strings"
 msgstr[0] "Ändrade %d sträng"
 msgstr[1] "Ändrade %d strängar"
 
-#: src/libkeymap/loadkeys.c:311
+#: src/libkeymap/loadkeys.c:312
 #, c-format
 msgid "Loaded %d compose definition"
 msgid_plural "Loaded %d compose definitions"
 msgstr[0] "Laddade %d kompositionsdefinition"
 msgstr[1] "Laddade %d kompositionsdefinitioner"
 
-#: src/libkeymap/loadkeys.c:316
+#: src/libkeymap/loadkeys.c:317
 msgid "(No change in compose definitions)"
 msgstr "(Ingen ändring bland kompositionsdefinitioner)"
 
-#: src/libkeymap/parser.y:170
+#: src/libkeymap/parser.y:173
 #, c-format
 msgid "loadkeys: don't know how to compose for %s"
 msgstr "loadkeys: vet inte hur man komponerar för %s"
 
-#: src/libkeymap/parser.y:265
+#: src/libkeymap/parser.y:192
+#, fuzzy, c-format
+msgid "unknown keymap feature %s"
+msgstr "okänd teckensymbol ”%s”"
+
+#: src/libkeymap/parser.y:292
+#, c-format
+msgid "keymap range %d-%d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:304
+#, c-format
+msgid "keymap number %d is out of bounds [0, %d]"
+msgstr ""
+
+#: src/libkeymap/parser.y:317
 #, c-format
 msgid "'%s' is not a function key symbol"
 msgstr "”%s” är inte en funktionstangentsymbol"
 
-#: src/libkeymap/parser.y:353
+#: src/libkeymap/parser.y:363 src/libkeymap/parser.y:431
+#: src/libkeymap/parser.y:443
 #, c-format
-msgid "too many (%ld) entries on one line"
+msgid "keycode %d out of range [0, %d], ignoring"
+msgstr ""
+
+#: src/libkeymap/parser.y:414 src/libkeymap/parser.y:475
+#, fuzzy, c-format
+msgid "too many (%zu) entries on one line"
 msgstr "för många (%ld) poster på en rad"
 
-#: src/libkeymap/parser.y:422
+#: src/libkeymap/parser.y:500
 #, c-format
 msgid "Loading %s"
 msgstr "Laddar %s"
@@ -850,17 +871,17 @@ msgstr ""
 "Det verkar som att denna kärna är äldre än 1.1.92\n"
 "Ingen Unicode-avbildningstabell laddad."
 
-#: src/libkfont/loadunimap.c:166
+#: src/libkfont/loadunimap.c:170
 #, c-format
 msgid "%s: Glyph number (0x%x) larger than font length"
 msgstr "%s: Glyfnummer (0x%x) större än typsnittslängden"
 
-#: src/libkfont/loadunimap.c:172
+#: src/libkfont/loadunimap.c:176
 #, c-format
 msgid "%s: Bad end of range (0x%x)\n"
 msgstr "%s: Felaktigt slut på intervall (0x%x)\n"
 
-#: src/libkfont/loadunimap.c:211
+#: src/libkfont/loadunimap.c:215
 #, c-format
 msgid ""
 "%s: Unicode range U+%x-U+%x not of the same length as font position range "
@@ -869,22 +890,22 @@ msgstr ""
 "%s: Unicode-intervall U+%x-U+%x är inte av samma längd som "
 "typsnittspositionsintervall 0x%x-0x%x"
 
-#: src/libkfont/loadunimap.c:236
+#: src/libkfont/loadunimap.c:240
 #, c-format
 msgid "%s: trailing junk (%s) ignored"
 msgstr "%s: efterföljande skräp (%s) ignorerat"
 
-#: src/libkfont/loadunimap.c:265
+#: src/libkfont/loadunimap.c:269
 #, c-format
 msgid "Loading unicode map from file %s"
 msgstr "Läser in Unicode-avbildningen från filen %s"
 
-#: src/libkfont/loadunimap.c:271
+#: src/libkfont/loadunimap.c:275
 #, c-format
 msgid "%s: Warning: line too long"
 msgstr "%s: Varning: raden är för lång"
 
-#: src/libkfont/loadunimap.c:279
+#: src/libkfont/loadunimap.c:283
 msgid ""
 "not loading empty unimap\n"
 "(if you insist: use option -f to override)"
@@ -892,32 +913,32 @@ msgstr ""
 "läser inte in tom uniavbildning\n"
 "(om du insisterar: använd flaggan -f för att åsidosätta)"
 
-#: src/libkfont/loadunimap.c:301
+#: src/libkfont/loadunimap.c:305
 #, c-format
 msgid "# %d entry"
 msgid_plural "# %d entries"
 msgstr[0] "# %d post"
 msgstr[1] "# %d poster"
 
-#: src/libkfont/loadunimap.c:316 src/libkfont/mapscrn.c:100
-#: src/libkfont/mapscrn.c:230 src/loadkeys.c:341 src/openvt.c:461
+#: src/libkfont/loadunimap.c:320 src/libkfont/mapscrn.c:100
+#: src/libkfont/mapscrn.c:230 src/loadkeys.c:411 src/openvt.c:461
 #: src/psfxtable.c:120 src/psfxtable.c:127 src/psfxtable.c:136
 #: src/psfxtable.c:143
 #, c-format
 msgid "Unable to open file: %s: %m"
 msgstr "Kan inte öppna filen %s: %m"
 
-#: src/libkfont/loadunimap.c:328
+#: src/libkfont/loadunimap.c:332
 #, c-format
 msgid "Saved unicode map on `%s'"
 msgstr "Sparade unicode-avbildningen till ”%s”"
 
-#: src/libkfont/loadunimap.c:377
+#: src/libkfont/loadunimap.c:381
 msgid "Appended Unicode map"
 msgstr "Lade till Unicode-avbildningen"
 
 #: src/libkfont/mapscrn.c:94 src/libkfont/setfont.c:312
-#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:293
+#: src/libkfont/setfont.c:428 src/libkfont/setfont.c:435 src/loadkeys.c:363
 #, c-format
 msgid "Unable to find file: %s"
 msgstr "Kan inte hitta filen: %s"
@@ -956,100 +977,124 @@ msgstr "Kan inte läsa konsolavbildningen"
 msgid "Saved screen map in `%s'"
 msgstr "Sparade skärmavbildningen i ”%s”"
 
-#: src/libkfont/psffontop.c:46
+#: src/libkfont/psffontop.c:48
 msgid "short ucs2 unicode table"
 msgstr "kort ucs2-unicode-tabell"
 
-#: src/libkfont/psffontop.c:67
+#: src/libkfont/psffontop.c:69
 msgid "short utf8 unicode table"
 msgstr "kort utf8-unicode-tabell"
 
-#: src/libkfont/psffontop.c:70
+#: src/libkfont/psffontop.c:72
 msgid "bad utf8"
 msgstr "felaktig utf8"
 
-#: src/libkfont/psffontop.c:73
+#: src/libkfont/psffontop.c:75
 msgid "unknown utf8 error"
 msgstr "okänt utf8-fel"
 
-#: src/libkfont/psffontop.c:98
+#: src/libkfont/psffontop.c:100
 msgid "short unicode table"
 msgstr "kort unicode-tabell"
 
-#: src/libkfont/psffontop.c:173
+#: src/libkfont/psffontop.c:175
 msgid "Error reading input font"
 msgstr "Fel vid läsning av indatatypsnitt"
 
-#: src/libkfont/psffontop.c:179
+#: src/libkfont/psffontop.c:181
 msgid "Font is too big"
 msgstr "Typsnittet är för stort"
 
-#: src/libkfont/psffontop.c:221
+#: src/libkfont/psffontop.c:223
 msgid "Bad call of readpsffont"
 msgstr "Felaktigt anrop av readpsffont"
 
-#: src/libkfont/psffontop.c:237
+#: src/libkfont/psffontop.c:239
 #, c-format
 msgid "Unsupported psf file mode (%d)"
 msgstr "Psf-filläge (%d) stödjs inte"
 
-#: src/libkfont/psffontop.c:254
+#: src/libkfont/psffontop.c:256
 #, c-format
 msgid "Unsupported psf version (%d)"
 msgstr "Psf-version (%d) stödjs inte"
 
-#: src/libkfont/psffontop.c:270
+#: src/libkfont/psffontop.c:272
 msgid "zero input font length?"
 msgstr "längd av indatatypsnitt är noll?"
 
-#: src/libkfont/psffontop.c:274
+#: src/libkfont/psffontop.c:276
 msgid "zero input character size?"
 msgstr "storlek av indatatecken är noll?"
 
-#: src/libkfont/psffontop.c:287
-#, c-format
-msgid "Input file: bad input length (%d)"
+#: src/libkfont/psffontop.c:280
+#, fuzzy, c-format
+msgid "font bitmap exceeds input length (%u)"
 msgstr "Indatafil: ogiltig indatalängd (%d)"
 
+#: src/libkfont/psffontop.c:288
+#, c-format
+msgid "character size %u is invalid for width %u"
+msgstr ""
+
+#: src/libkfont/psffontop.c:296
+#, c-format
+msgid "character size %u does not match %ux%u font"
+msgstr ""
+
+#: src/libkfont/psffontop.c:305
+msgid "unexpected data after font bitmap"
+msgstr ""
+
 #: src/libkfont/psffontop.c:327
+#, c-format
+msgid "font position range %u+%u overflows"
+msgstr ""
+
+#: src/libkfont/psffontop.c:333
+#, c-format
+msgid "Unicode table is too large (%zu entries)"
+msgstr ""
+
+#: src/libkfont/psffontop.c:358
 msgid "Input file: trailing garbage"
 msgstr "Indatafil: efterföljande skräp"
 
-#: src/libkfont/psffontop.c:364
+#: src/libkfont/psffontop.c:395
 #, c-format
 msgid "illegal unicode %d"
 msgstr "ogiltig unicode %d"
 
-#: src/libkfont/psffontop.c:468
+#: src/libkfont/psffontop.c:499
 msgid "Cannot write font file header"
 msgstr "Kan inte skriva typsnittsfilshuvud"
 
-#: src/libkfont/psffontop.c:501
+#: src/libkfont/psffontop.c:532
 msgid "Cannot write font file"
 msgstr "Kan inte skriva till typsnittsfilen"
 
-#: src/libkfont/psfxtable.c:98
+#: src/libkfont/psfxtable.c:100
 msgid "Warning: line too long"
 msgstr "Varning: raden är för lång"
 
-#: src/libkfont/psfxtable.c:125
+#: src/libkfont/psfxtable.c:127
 #, c-format
 msgid "Glyph number (0x%x) past end of font"
 msgstr "Glyfnummer (0x%x) är utanför slutet av typsnittet"
 
-#: src/libkfont/psfxtable.c:129
+#: src/libkfont/psfxtable.c:131
 #, c-format
 msgid "Bad end of range (0x%x)"
 msgstr "Felaktigt slut på intervall (0x%x)"
 
-#: src/libkfont/psfxtable.c:155
+#: src/libkfont/psfxtable.c:157
 msgid ""
 "Corresponding to a range of font positions, there should be a Unicode range"
 msgstr ""
 "Motsvarande ett intervall av typsnittspositioner skall det vara ett Unicode-"
 "intervall"
 
-#: src/libkfont/psfxtable.c:167
+#: src/libkfont/psfxtable.c:169
 #, c-format
 msgid ""
 "Unicode range U+%x-U+%x not of the same length as font position range "
@@ -1058,7 +1103,7 @@ msgstr ""
 "Unicode-intervall U+%x-U+%x är inte av samma längd som "
 "typsnittspositionsintervall 0x%x-0x%x"
 
-#: src/libkfont/psfxtable.c:201
+#: src/libkfont/psfxtable.c:203
 #, c-format
 msgid "trailing junk (%s) ignored"
 msgstr "efterföljande skräp (%s) ignorerat"
@@ -1201,72 +1246,85 @@ msgstr "Användning: %s [flagga …] [avbildningsfil …]\n"
 msgid "Default keymap: %s\n"
 msgstr "Standardtangentavbildning: %s\n"
 
-#: src/loadkeys.c:127
+#: src/loadkeys.c:83
+#, fuzzy, c-format
+msgid "Unknown keymap feature: '%s'"
+msgstr "okänd teckensymbol ”%s”"
+
+#: src/loadkeys.c:177
 msgid "Specifies model used to choose component names."
 msgstr "Anger modellen som används för att välja komponentnamn."
 
-#: src/loadkeys.c:128
+#: src/loadkeys.c:178
 msgid "Specifies layout used to choose component names."
 msgstr "Anger layouten som används för att välja komponentnamn."
 
-#: src/loadkeys.c:129
+#: src/loadkeys.c:179
 msgid "Specifies layout variant used to choose component names."
 msgstr "Anger layoutvarianten som används för att välja komponentnamn."
 
-#: src/loadkeys.c:130
+#: src/loadkeys.c:180
 msgid "Adds an option used to choose component names."
 msgstr "Lägger till ett alternativ för att välja komponentnamn."
 
-#: src/loadkeys.c:131
+#: src/loadkeys.c:181
 msgid "Use LOCALE to search an appropriate compose file."
 msgstr "Använd LOCALE för att söka efter en lämplig komponeringsfil."
 
-#: src/loadkeys.c:134
+#: src/loadkeys.c:183
+msgid "enable keymap feature (or 'auto' to probe)."
+msgstr ""
+
+#: src/loadkeys.c:184
+msgid "disable keymap feature."
+msgstr ""
+
+#: src/loadkeys.c:186
 msgid "force conversion to ASCII."
 msgstr "framtvinga konvertering till ASCII."
 
-#: src/loadkeys.c:135
+#: src/loadkeys.c:187
 msgid "output a binary keymap to stdout."
 msgstr "skriv ut en binär teckenavbildning till standard ut."
 
-#: src/loadkeys.c:136
+#: src/loadkeys.c:188
 msgid "clear kernel compose table."
 msgstr "töm kärnans kompositionstabell."
 
-#: src/loadkeys.c:137
+#: src/loadkeys.c:189
 msgid "load default."
 msgstr "ladda standardvärden."
 
-#: src/loadkeys.c:138
+#: src/loadkeys.c:190
 msgid "output a 'defkeymap.c' to stdout."
 msgstr "mata ut en ”defkeymap.c” till standard ut."
 
-#: src/loadkeys.c:139
+#: src/loadkeys.c:191
 msgid "search and parse keymap without action."
 msgstr "sök och tolka en tangentavbildning utan åtgärd."
 
-#: src/loadkeys.c:140
+#: src/loadkeys.c:192
 msgid "clear kernel string table."
 msgstr "töm kärnans strängtabell."
 
-#: src/loadkeys.c:141
+#: src/loadkeys.c:193
 msgid "force conversion to Unicode."
 msgstr "framtvinga konvertering till Unicode."
 
-#: src/loadkeys.c:143
+#: src/loadkeys.c:195
 msgid "output a text keymap to stdout."
 msgstr "skriv ut en textteckenavbildning till standard ut."
 
-#: src/loadkeys.c:166
+#: src/loadkeys.c:220
 msgid "Unable to create kbdfile context"
 msgstr "Det går inte att skapa en kbdfile-kontext"
 
-#: src/loadkeys.c:246
+#: src/loadkeys.c:306
 #, c-format
 msgid "Options %s and %s are mutually exclusive."
 msgstr "Flaggorna %s och %s är ömsesidigt uteslutande."
 
-#: src/loadkeys.c:263
+#: src/loadkeys.c:323
 msgid ""
 "Warning: loading non-Unicode keymap on Unicode console\n"
 "    (perhaps you want to do `kbd_mode -a'?)"
@@ -1274,7 +1332,7 @@ msgstr ""
 "Varning: läser in en icke-Unicode-tangentavbildning på en Unicode-konsol\n"
 "    (kanske du vill göra ”kbd_mode -a”?)"
 
-#: src/loadkeys.c:274
+#: src/loadkeys.c:334
 msgid ""
 "Warning: loading Unicode keymap on non-Unicode console\n"
 "    (perhaps you want to do `kbd_mode -u'?)"
@@ -1282,7 +1340,12 @@ msgstr ""
 "Varning: läser in en Unicode-tangentavbildning på en icke-Unicode-konsol\n"
 "    (kanske du vill göra ”kbd_mode -u”?)"
 
-#: src/loadkeys.c:289 src/loadkeys.c:319 src/loadkeys.c:333
+#: src/loadkeys.c:349
+#, fuzzy
+msgid "Unable to check console keymap features"
+msgstr "Kan inte läsa av konsolläget"
+
+#: src/loadkeys.c:359 src/loadkeys.c:389 src/loadkeys.c:403
 #, c-format
 msgid "Unable to create kbdfile instance: %m"
 msgstr "Det gick inte att skapa en instans av kbdfile: %m"
@@ -2068,53 +2131,78 @@ msgstr "okänd användare"
 msgid "stdin is not a tty"
 msgstr "standard in är inte en tty"
 
-#: src/vlock/vt.c:147
+#: src/vlock/vt.c:148
 #, c-format
 msgid "This tty (%s) is not a virtual console.\n"
 msgstr "Denna tty (%s) är inte en virtuell konsol.\n"
 
-#: src/vlock/vt.c:154
+#: src/vlock/vt.c:155 src/vlock/vt.c:179 src/vlock/vt.c:186 src/vlock/vt.c:225
 #, c-format
 msgid "The entire console display cannot be locked.\n"
 msgstr "Hela konsoldisplayen kan inte låsas.\n"
 
-#: src/xkbsupport.c:316
+#: src/xkbsupport.c:333
 #, c-format
 msgid "unable to convert unnamed non-Unicode xkb symbol `%s'"
 msgstr "kan inte konvertera den namnlösa icke Unicode xkb-symbolen ”%s”"
 
-#: src/xkbsupport.c:328
+#: src/xkbsupport.c:345
 #, c-format
 msgid "unable to convert unnamed unicode xkb symbol `%s'"
 msgstr "kan inte konvertera den namnlösa unicode xkb-symbolen ”%s”"
 
-#: src/xkbsupport.c:481 src/xkbsupport.c:517
+#: src/xkbsupport.c:549 src/xkbsupport.c:611
 msgid "failed to get name of keysym"
 msgstr "misslyckades att få namnet på tangentsymbolen"
 
-#: src/xkbsupport.c:535
+#: src/xkbsupport.c:629
 #, c-format
 msgid "keycode %u layout %u level %u has %d symbols; using the first one"
 msgstr "tangentkod %u layout %u nivå %u har %d symboler; använder den första"
 
-#: src/xkbsupport.c:701
+#: src/xkbsupport.c:908
+#, c-format
+msgid ""
+"unable to convert XKB layouts: kernel keymap table limit (%d) exceeded by "
+"combining LevelFive with momentary and multi-group selection"
+msgstr ""
+
+#: src/xkbsupport.c:1058
 #, c-format
 msgid "unable to convert XKB layouts: unsupported layout count %u"
 msgstr "kan inte konvertera XKB-layouter: antalet layouter %u stödjs inte"
 
-#: src/xkbsupport.c:1325
-#, c-format
-msgid "kernel can handle only %d compose definitions, but xkb needs %zu"
+#: src/xkbsupport.c:1763
+#, fuzzy, c-format
+msgid ""
+"kernel supports at most %d compose definitions, but xkb defines %zu; keeping "
+"the %d highest-priority rules"
 msgstr ""
 "kärnan kan endast hantera %d kompositionsdefinitioner, men xkb behöver %zu"
 
-#: src/xkbsupport.c:1363
+#: src/xkbsupport.c:1949
+msgid ""
+"unsupported xkb option `grp:shifts_toggle': switching groups with both Shift "
+"keys can leave Shift stuck on the Linux console"
+msgstr ""
+
+#: src/xkbsupport.c:1964
+#, fuzzy, c-format
+msgid "unrecognized xkb model `%s'"
+msgstr "Okänt argument: %s"
+
+#: src/xkbsupport.c:1969
+#, fuzzy, c-format
+msgid "unrecognized xkb layout `%s'"
+msgstr "Okänt argument: %s"
+
+#: src/xkbsupport.c:1987
 #, c-format
 msgid "too many layouts specified. At the moment, you can use no more than %d"
 msgstr ""
 "för många layouter angivna. För närvarande kan man inte använda mer än %d"
 
-#: src/xkbsupport.c:1372
+#: src/xkbsupport.c:1996
 #, c-format
 msgid ""
 "xkb compose table for locale `%s' was not found; continuing without compose "
