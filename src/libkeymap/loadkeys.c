@@ -142,7 +142,7 @@ static int set_keymap(struct lk_ctx *ctx, int fd, int kbd_mode)
 
 	if ((ctx->flags & LK_FLAG_UNICODE_MODE) &&
 	    lk_ioctl_int(ctx, fd, KDSKBMODE, kbd_mode)) {
-		ERR(ctx, _("KDSKBMODE: %sr could not return to original keyboard mode"),
+		ERR(ctx, _("KDSKBMODE: %s: could not return to original keyboard mode"),
 				strerror(errno));
 		return -1;
 	}
